@@ -446,7 +446,6 @@ html {
 }
 .rarity-bar .rarity-iridescent {
 	background: var(--rarity-iridescent);
-	filter: none;
 	animation: none;
 }
 

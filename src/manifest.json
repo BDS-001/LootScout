@@ -29,10 +29,16 @@
 		{
 			"matches": ["https://store.steampowered.com/app/*"],
 			"js": ["src/content/content.ts"],
+			"css": [
+				"src/lib/styles/rarities.css",
+				"src/content/styles/steam-content.css",
+				"src/content/styles/rightcol.css",
+				"src/content/styles/rarity-tooltip.css"
+			],
 			"run_at": "document_idle"
 		}
 	],
-	"permissions": ["activeTab", "storage", "cookies", "alarms"],
+	"permissions": ["storage", "cookies", "alarms"],
 	"host_permissions": ["https://store.steampowered.com/*", "https://api.steampowered.com/*", "https://api.gg.deals/*"],
 	"content_security_policy": {
 		"extension_pages": "script-src 'self'; object-src 'self'"

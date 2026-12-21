@@ -1,116 +1,200 @@
-.deal_rarity {
-	display: inline-block;
-	vertical-align: middle;
-	margin: 0;
-	padding: 0;
+:where(#lootscout-container) {
+	.deal_rarity {
+		display: inline-block;
+		vertical-align: middle;
+		margin: 0;
+		padding: 0;
+	}
+
+	.deal_rarity_corner {
+		position: absolute;
+		top: var(--spacing-base);
+		right: var(--spacing-base);
+	}
+
+	.deal_rarity .rarity-badge {
+		padding: 3px 6px;
+		border: none;
+		background: none;
+		border-radius: var(--radius-lg);
+		font-family: inherit;
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-semibold);
+		line-height: inherit;
+		cursor: pointer;
+		position: relative;
+	}
+
+	.deal_rarity .rarity-badge:focus-visible {
+		outline: 2px solid var(--color-steam-blue);
+		outline-offset: 2px;
+	}
+
+	/* Native popover: rendered in the top layer, so no z-index is needed. Placed next to its
+	   trigger by Tooltip.ts through --tooltip-x / --tooltip-y. */
+	.rarity-tooltip {
+		position: fixed;
+		inset: auto;
+		left: var(--tooltip-x, 0px);
+		top: var(--tooltip-y, 0px);
+		margin: 0;
+		border: none;
+		overflow: visible;
+		background: var(--bg-overlay-dark);
+		color: var(--color-white);
+		padding: var(--spacing-base) var(--spacing-lg);
+		border-radius: var(--radius-lg);
+		font-size: var(--font-size-base);
+		white-space: nowrap;
+		min-width: 280px;
+		text-align: left;
+	}
+
+	.tooltip-header {
+		font-weight: var(--font-weight-bold);
+		margin-bottom: var(--spacing-sm);
+		border-bottom: var(--border-separator);
+		padding-bottom: var(--spacing-sm);
+	}
+
+	.score-breakdown {
+		margin-bottom: var(--spacing-lg);
+		line-height: 1.4;
+	}
+
+	.score-breakdown > div {
+		margin: var(--spacing-sm) 0;
+		font-size: var(--font-size-base);
+	}
+
+	.final-rarity {
+		text-align: center;
+		margin-top: var(--spacing-lg);
+		padding-top: var(--spacing-sm);
+		border-top: 1px solid rgba(255, 255, 255, 0.2);
+	}
+
+	.final-rarity strong {
+		font-size: 1.5em;
+		font-weight: var(--font-weight-bold);
+	}
+
+	.modifier-text {
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.modifier-positive {
+		color: var(--color-steam-green);
+	}
+
+	.modifier-negative {
+		color: var(--color-steam-red);
+	}
+
+	.modifier-neutral {
+		color: var(--color-white);
+	}
+
+	.detail-text {
+		color: var(--color-steam-gray);
+		font-size: 0.9em;
+	}
+
+	.breakdown-label {
+		color: var(--color-steam-blue);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	.lootscout-disabled {
+		opacity: 0.5;
+		text-decoration: line-through;
+		color: var(--color-steam-gray);
+	}
+
+	/* Rarity colors */
+	.rarity-broken {
+		color: var(--rarity-broken);
+	}
+
+	.rarity-common {
+		color: var(--rarity-common);
+	}
+
+	.rarity-uncommon {
+		color: var(--rarity-uncommon);
+	}
+
+	.rarity-rare {
+		color: var(--rarity-rare);
+	}
+
+	.rarity-epic {
+		color: var(--rarity-epic);
+	}
+
+	.rarity-legendary {
+		color: var(--rarity-legendary);
+	}
+
+	.rarity-mythic {
+		color: var(--rarity-mythic);
+		text-shadow:
+			0 0 8px currentColor,
+			0 0 15px currentColor;
+	}
+
+	.rarity-exotic {
+		color: var(--rarity-exotic);
+		text-shadow:
+			0 0 8px currentColor,
+			0 0 15px currentColor;
+	}
+
+	.rarity-iridescent {
+		background: var(--rarity-iridescent);
+		background-clip: text;
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		filter: drop-shadow(0 0 8px rgba(255, 107, 107, 0.8));
+	}
+
+	/* Glow and shimmer only animate when the user hasn't asked for reduced motion;
+	   the static glows above are the reduced-motion look. */
+	@media (prefers-reduced-motion: no-preference) {
+		.rarity-mythic {
+			animation: lootscout-text-glow 3.5s ease-in-out infinite;
+		}
+
+		.rarity-exotic {
+			animation: lootscout-text-glow 4s ease-in-out infinite;
+		}
+
+		.rarity-iridescent {
+			animation: lootscout-iridescent-shimmer 3s ease-in-out infinite alternate;
+		}
+	}
 }
 
-.deal_rarity_corner {
-	position: absolute;
-	top: var(--spacing-base);
-	right: var(--spacing-base);
+@keyframes lootscout-iridescent-shimmer {
+	0% {
+		filter: hue-rotate(0deg) drop-shadow(0 0 8px rgba(255, 107, 107, 0.8));
+	}
+	100% {
+		filter: hue-rotate(360deg) drop-shadow(0 0 8px rgba(255, 107, 107, 0.8));
+	}
 }
 
-.deal_rarity .rarity-badge {
-	padding: 3px 6px;
-	border: none;
-	background: none;
-	border-radius: var(--radius-lg);
-	font-family: inherit;
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-semibold);
-	line-height: inherit;
-	cursor: pointer;
-	position: relative;
-}
-
-.deal_rarity .rarity-badge:focus-visible {
-	outline: 2px solid var(--color-steam-blue);
-	outline-offset: 2px;
-}
-
-/* Native popover: rendered in the top layer, so no z-index is needed. Placed next to its
-   trigger by Tooltip.ts through --tooltip-x / --tooltip-y. */
-.rarity-tooltip {
-	position: fixed;
-	inset: auto;
-	left: var(--tooltip-x, 0px);
-	top: var(--tooltip-y, 0px);
-	margin: 0;
-	border: none;
-	overflow: visible;
-	background: var(--bg-overlay-dark);
-	color: var(--color-white);
-	padding: var(--spacing-base) var(--spacing-lg);
-	border-radius: var(--radius-lg);
-	font-size: var(--font-size-base);
-	white-space: nowrap;
-	min-width: 280px;
-	text-align: left;
-}
-
-.tooltip-header {
-	font-weight: var(--font-weight-bold);
-	margin-bottom: var(--spacing-sm);
-	border-bottom: var(--border-separator);
-	padding-bottom: var(--spacing-sm);
-}
-
-.tooltip-item {
-	margin: var(--spacing-xs) 0;
-	line-height: 1.3;
-}
-
-.score-breakdown {
-	margin-bottom: var(--spacing-lg);
-	line-height: 1.4;
-}
-
-.score-breakdown > div {
-	margin: var(--spacing-sm) 0;
-	font-size: var(--font-size-base);
-}
-
-.final-rarity {
-	text-align: center;
-	margin-top: var(--spacing-lg);
-	padding-top: var(--spacing-sm);
-	border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.final-rarity strong {
-	font-size: 1.5em;
-	font-weight: var(--font-weight-bold);
-}
-
-.modifier-text {
-	font-weight: var(--font-weight-semibold);
-}
-
-.modifier-positive {
-	color: var(--color-steam-green);
-}
-
-.modifier-negative {
-	color: var(--color-steam-red);
-}
-
-.modifier-neutral {
-	color: var(--color-white);
-}
-
-.detail-text {
-	color: var(--color-steam-gray);
-	font-size: 0.9em;
-}
-
-.breakdown-label {
-	color: var(--color-steam-blue);
-	font-weight: var(--font-weight-semibold);
-}
-
-.lootscout-disabled {
-	opacity: 0.5;
-	text-decoration: line-through;
-	color: var(--color-steam-gray);
+@keyframes lootscout-text-glow {
+	0%,
+	100% {
+		text-shadow:
+			0 0 8px currentColor,
+			0 0 15px currentColor;
+	}
+	50% {
+		text-shadow:
+			0 0 12px currentColor,
+			0 0 25px currentColor,
+			0 0 40px currentColor;
+	}
 }

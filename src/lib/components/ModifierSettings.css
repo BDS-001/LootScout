@@ -164,7 +164,6 @@
 
 .modifier-number-input:focus,
 .modifier-select:focus {
-	outline: none;
 	border-color: var(--fantasy-amber);
 	background: var(--bg-secondary);
 }

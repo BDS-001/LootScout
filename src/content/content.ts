@@ -2,13 +2,10 @@ import browser from 'webextension-polyfill';
 import parseSteamPageUrl from './parsers/SteamParser';
 import { injectLootScoutContainer, updateContainerState } from './ui/LootScoutContainer';
 import { isGameDataResponse } from '../lib/shared/types';
-import injectCSS from './injectCSS';
 import { debug } from '../lib/utils/debug';
 
 async function initializeContentScript(): Promise<void> {
 	debug.log('Content script bootstrap');
-
-	injectCSS();
 
 	const { appId, appName } = parseSteamPageUrl();
 	if (!appId) {

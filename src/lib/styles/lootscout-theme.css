@@ -50,6 +50,11 @@ body {
 	line-height: 1.6;
 }
 
+:focus-visible {
+	outline: 2px solid var(--fantasy-amber-bright);
+	outline-offset: 2px;
+}
+
 /* Shared form input styles */
 .form-input {
 	padding: 8px 12px;
@@ -62,7 +67,6 @@ body {
 }
 
 .form-input:focus {
-	outline: none;
 	border-color: var(--fantasy-amber);
 	background: var(--bg-secondary);
 }

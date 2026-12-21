@@ -1,205 +1,192 @@
 /* Right column content styles for Steam sidebar */
 
-/* LootScout Header */
-.lootscout-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: var(--spacing-sm) var(--spacing-base);
-}
+:where(#lootscout-container) {
+	/* LootScout Header */
+	.lootscout-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: var(--spacing-sm) var(--spacing-base);
+	}
 
-.header-title {
-	font-weight: var(--font-weight-bold);
-	color: var(--color-steam-blue);
-}
+	.header-title {
+		font-weight: var(--font-weight-bold);
+		color: var(--color-steam-blue);
+	}
 
-.header-region {
-	font-size: var(--font-size-sm);
-	color: var(--color-steam-gray);
-	font-weight: var(--font-weight-normal);
-}
+	.header-region {
+		font-size: var(--font-size-sm);
+		color: var(--color-steam-gray);
+		font-weight: var(--font-weight-normal);
+	}
 
-.header-region-group {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
+	.header-region-group {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
 
-.header-settings-icon {
-	background: none;
-	border: none;
-	padding: 0;
-	margin: 0;
-	font: inherit;
-	line-height: 1;
-	cursor: pointer;
-	font-size: 16px;
-	color: var(--color-steam-gray);
-}
+	.header-settings-icon {
+		background: none;
+		border: none;
+		padding: 0;
+		margin: 0;
+		font: inherit;
+		line-height: 1;
+		cursor: pointer;
+		font-size: 16px;
+		color: var(--color-steam-gray);
+	}
 
-.header-settings-icon:hover {
-	color: var(--color-steam-blue);
-}
+	.header-settings-icon:hover {
+		color: var(--color-steam-blue);
+	}
 
-.header-settings-icon:focus-visible {
-	outline: 2px solid var(--color-steam-blue);
-	outline-offset: 2px;
-	color: var(--color-steam-blue);
-}
+	.header-settings-icon:focus-visible {
+		outline: 2px solid var(--color-steam-blue);
+		outline-offset: 2px;
+		color: var(--color-steam-blue);
+	}
 
-.game-title-section {
-	text-align: center;
-	margin-bottom: var(--spacing-lg);
-	padding: var(--spacing-sm) var(--spacing-base);
-	color: var(--color-steam-blue);
-	font-size: var(--font-size-lg);
-	font-weight: var(--font-weight-semibold);
-}
+	.game-title-section {
+		text-align: center;
+		margin-bottom: var(--spacing-lg);
+		padding: var(--spacing-sm) var(--spacing-base);
+		color: var(--color-steam-blue);
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-semibold);
+	}
 
-.game-title {
-	color: var(--color-steam-blue);
-}
+	.game-title {
+		color: var(--color-steam-blue);
+	}
 
-.game-playtime {
-	color: var(--color-steam-gray);
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-normal);
-	margin-top: var(--spacing-xs);
-}
+	.game-playtime {
+		color: var(--color-steam-gray);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-normal);
+		margin-top: var(--spacing-xs);
+	}
 
-.deal_section {
-	margin-bottom: var(--spacing-lg);
-	padding: var(--spacing-base);
-	background-color: var(--bg-overlay-light);
-	border-radius: var(--radius-base);
-	position: relative;
-}
+	.deal_section {
+		margin-bottom: var(--spacing-lg);
+		padding: var(--spacing-base);
+		background-color: var(--bg-overlay-light);
+		border-radius: var(--radius-base);
+		position: relative;
+	}
 
-.deal_header {
-	color: var(--color-steam-gray);
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-semibold);
-	text-transform: uppercase;
-	margin-bottom: var(--spacing-sm);
-}
+	.deal_header {
+		color: var(--color-steam-gray);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-semibold);
+		text-transform: uppercase;
+		margin-bottom: var(--spacing-sm);
+	}
 
-.deal_price {
-	color: var(--color-white);
-	font-size: var(--font-size-lg);
-	font-weight: var(--font-weight-semibold);
-	margin-bottom: var(--spacing-xs);
-}
+	.deal_price {
+		color: var(--color-white);
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-semibold);
+		margin-bottom: var(--spacing-xs);
+	}
 
-.raw_discount {
-	color: var(--color-steam-green);
-	font-size: var(--font-size-base);
-	font-weight: var(--font-weight-medium);
-}
+	.raw_discount {
+		color: var(--color-steam-green);
+		font-size: var(--font-size-base);
+		font-weight: var(--font-weight-medium);
+	}
 
-.deal_discount {
-	font-size: var(--font-size-base);
-	font-weight: var(--font-weight-semibold);
-	margin-bottom: var(--spacing-sm);
-}
+	.deal_discount {
+		font-size: var(--font-size-base);
+		font-weight: var(--font-weight-semibold);
+		margin-bottom: var(--spacing-sm);
+	}
 
-.deal_comparison {
-	margin-bottom: 6px;
-}
+	.deal_comparison {
+		margin-bottom: 6px;
+	}
 
-.deal_button {
-	text-align: left;
-	margin-top: var(--spacing-base);
-}
+	.deal_button {
+		text-align: left;
+		margin-top: var(--spacing-base);
+	}
 
-.steam_comparison {
-	color: var(--color-steam-gray);
-	font-size: var(--font-size-sm);
-	font-style: italic;
-}
+	.steam_comparison {
+		color: var(--color-steam-gray);
+		font-size: var(--font-size-sm);
+		font-style: italic;
+	}
 
-.steam_save {
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-semibold);
-}
+	.steam_current_best {
+		color: var(--color-steam-green);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-semibold);
+	}
 
-.steam_current_best {
-	color: var(--color-steam-green);
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-semibold);
-}
+	.steam_historical_low {
+		color: var(--color-steam-orange);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-semibold);
+	}
 
-.steam_historical_low {
-	color: var(--color-steam-orange);
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-semibold);
-}
+	.steam_better_elsewhere {
+		color: var(--color-steam-red);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-semibold);
+	}
 
-.steam_better_elsewhere {
-	color: var(--color-steam-red);
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-semibold);
-}
+	.loot_scout_footer {
+		text-align: center;
+		margin-top: var(--spacing-base);
+		padding-top: var(--spacing-sm);
+	}
 
-.loot_scout_footer {
-	text-align: center;
-	margin-top: var(--spacing-base);
-	padding-top: var(--spacing-sm);
-}
+	.footer_info {
+		color: var(--color-steam-gray);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-normal);
+		margin: 0;
+	}
 
-.footer_info {
-	color: var(--color-steam-gray);
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-normal);
-	margin: 0;
-}
+	.footer_info a {
+		color: var(--color-steam-gray);
+		text-decoration: none;
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-normal);
+		background: none;
+		border: none;
+		padding: 0;
+		margin: 0;
+		display: inline;
+	}
 
-.footer_info a {
-	color: var(--color-steam-gray);
-	text-decoration: none;
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-normal);
-	background: none;
-	border: none;
-	padding: 0;
-	margin: 0;
-	display: inline;
-}
+	.footer_info a:hover {
+		color: var(--color-white);
+		text-decoration: underline;
+		background: none;
+	}
 
-.footer_info a:hover {
-	color: var(--color-white);
-	text-decoration: underline;
-	background: none;
-}
+	.deal_rarity {
+		font-weight: var(--font-weight-semibold);
+		padding: 1px var(--spacing-sm);
+		border-radius: var(--radius-sm);
+		font-size: var(--font-size-xs);
+	}
 
-.steam_match {
-	color: var(--color-steam-dark-green);
-	font-weight: var(--font-weight-semibold);
-	background-color: var(--bg-steam-match);
-	padding: 1px var(--spacing-sm);
-	border-radius: var(--radius-sm);
-	font-size: var(--font-size-xs);
-	margin-left: var(--spacing-sm);
-}
+	.additional_resources {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-sm);
+	}
 
-.deal_rarity {
-	font-weight: var(--font-weight-semibold);
-	padding: 1px var(--spacing-sm);
-	border-radius: var(--radius-sm);
-	font-size: var(--font-size-xs);
-}
+	.highlight_green {
+		color: var(--color-steam-green);
+		font-weight: var(--font-weight-semibold);
+	}
 
-.additional_resources {
-	display: flex;
-	flex-direction: column;
-	gap: var(--spacing-sm);
-}
-
-.highlight_green {
-	color: var(--color-steam-green);
-	font-weight: var(--font-weight-semibold);
-}
-
-.deal_text {
-	font-size: var(--font-size-sm);
-	font-weight: var(--font-weight-semibold);
+	.deal_text {
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-semibold);
+	}
 }
