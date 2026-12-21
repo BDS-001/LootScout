@@ -24,6 +24,11 @@
 	--text-accent-bright: var(--fantasy-amber-bright);
 	--text-accent-soft: var(--fantasy-amber-soft);
 
+	/* Status colors */
+	--color-positive: #a3d006;
+	--color-warning: #ff9800;
+	--color-negative: #ff7b72;
+
 	/* Interactive colors */
 	--link-color: #79c0ff;
 	--link-hover: #a5d6ff;

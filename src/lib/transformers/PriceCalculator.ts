@@ -1,27 +1,47 @@
 import { calculateDiscount, calculateSavings } from '../utils/PriceUtils';
 import { SteamPriceOverview } from '../api/SteamStoreApi';
 import { GgDealsGameData } from '../api/GgDealsApi';
+import { DealAnalysis, StorePrice } from '../shared/types';
 
-export function getSteamDealStatus(
-	steamIsBestCurrent: boolean,
-	steamIsBestHistorical: boolean
-): { text: string; className: string } {
-	if (steamIsBestHistorical) {
+export interface StoreDealStatus {
+	text: string;
+	className: string;
+}
+
+export function getStoreDealStatus(
+	storeName: string,
+	isBestCurrent: boolean,
+	isBestHistorical: boolean
+): StoreDealStatus {
+	if (isBestHistorical) {
 		return {
-			text: 'Steam is offering the historical low',
-			className: 'steam_historical_low',
-		};
-	} else if (steamIsBestCurrent) {
-		return {
-			text: 'Steam has the best current deal',
-			className: 'steam_current_best',
-		};
-	} else {
-		return {
-			text: 'Better deal available',
-			className: 'steam_better_elsewhere',
+			text: `${storeName} is offering the historical low`,
+			className: 'store_historical_low',
 		};
 	}
+
+	if (isBestCurrent) {
+		return {
+			text: `${storeName} has the best current deal`,
+			className: 'store_current_best',
+		};
+	}
+
+	return {
+		text: 'Better deal available',
+		className: 'store_better_elsewhere',
+	};
+}
+
+export function analyzeDeal(
+	store: Pick<StorePrice, 'initial' | 'final'>,
+	dealPrice: number
+): DealAnalysis {
+	return {
+		rawDiscount: calculateDiscount(store.initial, dealPrice),
+		discount: calculateDiscount(store.final, dealPrice),
+		savings: calculateSavings(store.final, dealPrice),
+	};
 }
 
 export function calculatePriceMetrics(
@@ -33,28 +53,23 @@ export function calculatePriceMetrics(
 	const currentRetail = ggDealsData.prices.currentRetail;
 	const historicalRetail = ggDealsData.prices.historicalRetail;
 
-	const currentRawDiscount = calculateDiscount(steamOriginalPrice, currentRetail);
-	const historicalRawDiscount = calculateDiscount(steamOriginalPrice, historicalRetail);
-	const currentDiscount = calculateDiscount(steamPrice, currentRetail);
-	const historicalDiscount = calculateDiscount(steamPrice, historicalRetail);
-	const currentSavings = calculateSavings(steamPrice, currentRetail);
-	const historicalSavings = calculateSavings(steamPrice, historicalRetail);
-	const steamIsBestCurrent = steamPrice <= currentRetail;
-	const steamIsBestHistorical = steamPrice <= historicalRetail;
+	const store = { initial: steamOriginalPrice, final: steamPrice };
+	const current = analyzeDeal(store, currentRetail);
+	const historical = analyzeDeal(store, historicalRetail);
 
 	return {
 		steamPrice,
 		steamOriginalPrice,
 		currentRetail,
 		historicalRetail,
-		currentRawDiscount,
-		historicalRawDiscount,
-		currentDiscount,
-		historicalDiscount,
-		currentSavings,
-		historicalSavings,
-		steamIsBestCurrent,
-		steamIsBestHistorical,
+		currentRawDiscount: current.rawDiscount,
+		historicalRawDiscount: historical.rawDiscount,
+		currentDiscount: current.discount,
+		historicalDiscount: historical.discount,
+		currentSavings: current.savings,
+		historicalSavings: historical.savings,
+		steamIsBestCurrent: steamPrice <= currentRetail,
+		steamIsBestHistorical: steamPrice <= historicalRetail,
 	};
 }
 

@@ -1,0 +1,234 @@
+@import '../../lib/styles/rarities.css';
+@import '../../lib/styles/rarity-text.css';
+
+.game-heading {
+	text-align: center;
+}
+
+.game-title {
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--text-accent-bright);
+}
+
+.game-playtime {
+	font-size: 0.75rem;
+	color: var(--text-muted);
+}
+
+.game-card {
+	background: var(--bg-elevated);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--border-radius);
+	padding: 12px;
+}
+
+.game-card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.game-card-label {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.deal-price {
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--text-primary);
+}
+
+.deal-discount {
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--color-positive);
+}
+
+.deal-meta {
+	font-size: 0.75rem;
+	color: var(--text-muted);
+}
+
+.deal-vs-store {
+	margin-top: 6px;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.deal-note {
+	font-size: 0.75rem;
+	font-style: italic;
+	color: var(--text-muted);
+}
+
+.deal-savings {
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.store-status {
+	margin-top: 6px;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.positive,
+.store_current_best {
+	color: var(--color-positive);
+}
+
+.store_historical_low {
+	color: var(--color-warning);
+}
+
+.store_better_elsewhere {
+	color: var(--color-negative);
+}
+
+.status-text {
+	font-size: 0.8125rem;
+	color: var(--text-secondary);
+}
+
+.status-details {
+	font-size: 0.75rem;
+	color: var(--text-muted);
+}
+
+.status-error {
+	font-weight: 600;
+	color: var(--color-negative);
+}
+
+.status-action {
+	margin-top: 10px;
+}
+
+.resource-links {
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: 4px;
+}
+
+.resource-links a {
+	display: block;
+	padding: 6px 10px;
+	border-radius: 4px;
+	background: var(--fantasy-slate);
+	font-size: 0.8125rem;
+	color: var(--link-color);
+	text-decoration: none;
+	transition: var(--transition);
+}
+
+.resource-links a:hover {
+	background: color-mix(in srgb, var(--fantasy-slate) 90%, var(--text-primary));
+	color: var(--link-hover);
+}
+
+.attribution {
+	font-size: 0.6875rem;
+	line-height: 1.5;
+	text-align: center;
+	color: var(--text-muted);
+}
+
+.attribution a {
+	color: inherit;
+}
+
+.attribution a:hover {
+	color: var(--text-primary);
+}
+
+.rarity-badge {
+	min-height: 24px;
+	padding: 0;
+	border: none;
+	background: none;
+	font: inherit;
+	font-size: 0.75rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.playtime-note {
+	min-width: 24px;
+	min-height: 24px;
+	border: none;
+	background: none;
+	font: inherit;
+	font-weight: 700;
+	color: var(--color-warning);
+	cursor: help;
+}
+
+.tooltip {
+	position: fixed;
+	inset: auto;
+	left: var(--tooltip-x, 0px);
+	top: var(--tooltip-y, 0px);
+	margin: 0;
+	min-width: 240px;
+	max-width: calc(100vw - 20px);
+	padding: 8px 12px;
+	border: 1px solid var(--border-accent);
+	border-radius: var(--border-radius);
+	background: var(--bg-primary);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+	color: var(--text-primary);
+	font-size: 0.75rem;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.tooltip-header {
+	margin-bottom: 4px;
+	padding-bottom: 4px;
+	border-bottom: 1px solid var(--border-muted);
+	font-weight: 700;
+}
+
+.breakdown-label {
+	font-weight: 600;
+	color: var(--link-color);
+}
+
+.breakdown-detail {
+	color: var(--text-muted);
+}
+
+.breakdown-disabled {
+	opacity: 0.5;
+	text-decoration: line-through;
+}
+
+.final-rarity {
+	margin-top: 8px;
+	padding-top: 4px;
+	border-top: 1px solid var(--border-muted);
+	font-size: 1.125rem;
+	text-align: center;
+}
+
+.modifier-positive {
+	color: var(--color-positive);
+}
+
+.modifier-negative {
+	color: var(--color-negative);
+}
+
+.modifier-neutral {
+	color: var(--text-primary);
+}

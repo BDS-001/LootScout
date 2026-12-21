@@ -31,6 +31,13 @@ export type RegionCode =
 	| 'se'
 	| 'us';
 
+export interface StorePrice {
+	currency: string;
+	initial: number;
+	final: number;
+	discount_percent: number;
+}
+
 // Deal analysis (simplified - removed unused isEqualToSteam)
 export interface DealAnalysis {
 	rawDiscount: number;

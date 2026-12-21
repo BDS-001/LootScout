@@ -1,6 +1,6 @@
 import { ProcessedGameData } from '../shared/types';
 import { ProcessedSteamReviews } from './SteamReviewProcessor';
-import { getSteamDealStatus } from './PriceCalculator';
+import { getStoreDealStatus } from './PriceCalculator';
 import { SteamAppDetails, SteamPriceOverview } from '../api/SteamStoreApi';
 import { GgDealsGameData } from '../api/GgDealsApi';
 
@@ -96,7 +96,8 @@ export function buildGameDataResponse(
 	processedReviews?: ProcessedSteamReviews | null,
 	costPerHour?: { steam: number; currentBest: number; historicalBest: number } | null
 ): ProcessedGameData {
-	const steamStatus = getSteamDealStatus(
+	const steamStatus = getStoreDealStatus(
+		'Steam',
 		priceMetrics.steamIsBestCurrent,
 		priceMetrics.steamIsBestHistorical
 	);

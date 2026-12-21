@@ -1,22 +1,25 @@
 export type DomChild = string | number | HTMLElement | null | undefined;
 
-export function createElement(tagName: string, className?: string): HTMLElement {
+export function createElement<K extends keyof HTMLElementTagNameMap>(
+	tagName: K,
+	className?: string
+): HTMLElementTagNameMap[K] {
 	const element = document.createElement(tagName);
 	if (className) element.className = className;
 	return element;
 }
 
-export function setText(element: HTMLElement, text: string | number): HTMLElement {
+export function setText<T extends HTMLElement>(element: T, text: string | number): T {
 	element.textContent = String(text);
 	return element;
 }
 
-export function setAttribute(element: HTMLElement, name: string, value: string): HTMLElement {
+export function setAttribute<T extends HTMLElement>(element: T, name: string, value: string): T {
 	element.setAttribute(name, value);
 	return element;
 }
 
-export function addChild(element: HTMLElement, ...children: DomChild[]): HTMLElement {
+export function addChild<T extends HTMLElement>(element: T, ...children: DomChild[]): T {
 	children.forEach((child) => {
 		if (!child) return;
 
@@ -29,7 +32,10 @@ export function addChild(element: HTMLElement, ...children: DomChild[]): HTMLEle
 	return element;
 }
 
-export function onClick(element: HTMLElement, handler: (event: MouseEvent) => void): HTMLElement {
+export function onClick<T extends HTMLElement>(
+	element: T,
+	handler: (event: MouseEvent) => void
+): T {
 	element.addEventListener('click', handler);
 	return element;
 }

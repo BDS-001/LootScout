@@ -1,5 +1,5 @@
 import browser from 'webextension-polyfill';
-import parseSteamPageUrl from './parsers/SteamParser';
+import { parseSteamAppUrl } from '../lib/sites/supportedSites/steam';
 import { injectLootScoutContainer, updateContainerState } from './ui/LootScoutContainer';
 import { isGameDataResponse } from '../lib/shared/types';
 import { debug } from '../lib/utils/debug';
@@ -7,11 +7,13 @@ import { debug } from '../lib/utils/debug';
 async function initializeContentScript(): Promise<void> {
 	debug.log('Content script bootstrap');
 
-	const { appId, appName } = parseSteamPageUrl();
-	if (!appId) {
+	const steamApp = parseSteamAppUrl(window.location.href);
+	if (!steamApp) {
 		debug.log('No appId detected, aborting');
 		return;
 	}
+
+	const { appId, appName } = steamApp;
 
 	debug.log('Detected appId', appId);
 

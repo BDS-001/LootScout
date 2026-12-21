@@ -49,7 +49,9 @@ function isSteamPriceOverview(value: unknown): value is SteamPriceOverview {
 	);
 }
 
-function isSteamReleaseDate(value: unknown): value is NonNullable<SteamAppData['data']>['release_date'] {
+function isSteamReleaseDate(
+	value: unknown
+): value is NonNullable<SteamAppData['data']>['release_date'] {
 	return (
 		typeof value === 'object' &&
 		value !== null &&

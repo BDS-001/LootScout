@@ -1,18 +1,11 @@
 import { getRarityAnalysis, RarityAnalysis } from '../../lib/utils/getRarity';
 import { RARITY_CHART } from '../../lib/constants/rarityChart';
 import * as dom from '../utils/DomBuilder';
-import { attachTooltip } from './Tooltip';
-
-function formatModifier(bonus: number): string {
-	return `${bonus >= 0 ? '+' : ''}${bonus} tier${Math.abs(bonus) === 1 ? '' : 's'}`;
-}
+import { attachTooltip } from '../../lib/utils/attachTooltip';
+import { formatModifier, getModifierClass, getRarityClass } from '../../lib/utils/rarityFormat';
 
 function getPlaytimeDesc(playtime: number): string {
 	return `${playtime} hours`;
-}
-
-function getColorClass(bonus: number): string {
-	return bonus < 0 ? 'modifier-negative' : bonus === 0 ? 'modifier-neutral' : 'modifier-positive';
 }
 
 function createTooltipContent(
@@ -29,7 +22,7 @@ function createTooltipContent(
 		discountDiv,
 		dom.setText(dom.createElement('span', 'breakdown-label'), 'Discount:'),
 		' ',
-		dom.setText(dom.createElement('span', `rarity-${base.name.toLowerCase()}`), base.name),
+		dom.setText(dom.createElement('span', getRarityClass(base.name)), base.name),
 		' ',
 		dom.setText(dom.createElement('span', 'detail-text'), `(${base.range})`)
 	);
@@ -43,7 +36,7 @@ function createTooltipContent(
 			dom.setText(dom.createElement('span', 'breakdown-label'), 'Review Score:'),
 			' ',
 			dom.setText(
-				dom.createElement('span', `modifier-text ${getColorClass(analysis.reviewBonus)}`),
+				dom.createElement('span', `modifier-text ${getModifierClass(analysis.reviewBonus)}`),
 				formatModifier(analysis.reviewBonus)
 			),
 			' ',
@@ -62,7 +55,7 @@ function createTooltipContent(
 			dom.setText(dom.createElement('span', 'breakdown-label'), 'Playtime:'),
 			' ',
 			dom.setText(
-				dom.createElement('span', `modifier-text ${getColorClass(analysis.playtimeBonus)}`),
+				dom.createElement('span', `modifier-text ${getModifierClass(analysis.playtimeBonus)}`),
 				formatModifier(analysis.playtimeBonus)
 			),
 			' ',
@@ -73,7 +66,7 @@ function createTooltipContent(
 
 	const finalRarity = dom.addChild(
 		dom.createElement('div', 'final-rarity'),
-		dom.setText(dom.createElement('strong', `rarity-${analysis.name.toLowerCase()}`), analysis.name)
+		dom.setText(dom.createElement('strong', getRarityClass(analysis.name)), analysis.name)
 	);
 
 	return dom.addChild(dom.createElement('div'), scoreBreakdown, finalRarity);
@@ -87,18 +80,17 @@ export async function createRarityComponent(
 	isRecentlyReleased: boolean = false
 ): Promise<HTMLElement> {
 	const analysis = await getRarityAnalysis(percentage, reviewScore, playtime, isRecentlyReleased);
-	const rarity = analysis.name.toLowerCase();
 
 	const container = dom.createElement('div', 'deal_rarity deal_rarity_corner');
 
 	const badge = dom.setAttribute(
 		dom.setText(
-			dom.createElement('button', `rarity-badge rarity-${rarity}`) as HTMLButtonElement,
+			dom.createElement('button', `rarity-badge ${getRarityClass(analysis.name)}`),
 			analysis.name
 		),
 		'aria-label',
 		`${analysis.name}, show deal analysis`
-	) as HTMLButtonElement;
+	);
 
 	const tooltip = dom.addChild(
 		dom.createElement('div', 'rarity-tooltip'),

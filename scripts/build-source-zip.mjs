@@ -11,7 +11,17 @@ const stageName = `lootscout_firefox_source_v${version}`;
 const stageDir = join(releaseDir, stageName);
 const zipPath = join(releaseDir, `${stageName}.zip`);
 
-const INCLUDE = ['src', 'public', 'scripts', 'package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'tsconfig.node.json', 'README.md'];
+const INCLUDE = [
+	'src',
+	'public',
+	'scripts',
+	'package.json',
+	'package-lock.json',
+	'vite.config.ts',
+	'tsconfig.json',
+	'tsconfig.node.json',
+	'README.md',
+];
 
 mkdirSync(releaseDir, { recursive: true });
 rmSync(stageDir, { recursive: true, force: true });

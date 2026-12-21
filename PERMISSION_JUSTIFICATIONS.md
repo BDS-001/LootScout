@@ -22,6 +22,18 @@ Why LootScout needs each permission in [src/manifest.json](src/manifest.json). T
 - **Used in:** [src/background/AlarmHandler.ts](src/background/AlarmHandler.ts)
 - **Justification:** Runs a periodic background task that deletes expired cached price data from local storage.
 
+### `activeTab`
+
+- **Reason:** When the user opens the popup on a supported store other than Steam (currently Fanatical), grants temporary access to that one tab, so the popup can read its URL and look up the product. Access ends when the tab navigates or closes.
+- **Used in:** [src/popup/hooks/useActiveGame.ts](src/popup/hooks/useActiveGame.ts), [src/popup/sites/fanatical.ts](src/popup/sites/fanatical.ts)
+- **Justification:** Only when the user clicks the LootScout toolbar button, reads the current store page's address and product details so LootScout can show deals for the game being viewed. No access to other tabs or sites.
+
+### `scripting`
+
+- **Reason:** Runs a small function in the active Fanatical tab that requests the product's details from Fanatical's own site (the same request the page makes) and returns the Steam app ID and prices to the popup. Only runs on the tab granted by `activeTab`.
+- **Used in:** [src/popup/sites/fanatical.ts](src/popup/sites/fanatical.ts)
+- **Justification:** After the user opens the LootScout popup on a supported store page, reads that page's product details to find the matching Steam game and its price, so LootScout can compare it with other deals. Nothing is changed on the page.
+
 ## Host permissions
 
 The two Steam origins are also listed in [src/lib/constants/steamOrigins.ts](src/lib/constants/steamOrigins.ts). Browsers that let users withhold host access (Firefox, and Chrome's site access settings) show a badge, and the popup asks for access with `permissions.request()`.

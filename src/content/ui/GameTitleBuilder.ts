@@ -1,13 +1,13 @@
 import * as dom from '../utils/DomBuilder';
-import { attachTooltip } from './Tooltip';
-import { isRecentlyReleased, RECENT_RELEASE_THRESHOLD_DAYS } from '../utils/gameAge';
+import { attachTooltip } from '../../lib/utils/attachTooltip';
+import { isRecentlyReleased, RECENT_RELEASE_THRESHOLD_DAYS } from '../../lib/utils/gameAge';
 
 function createPlaytimeAsterisk(includePlaytime: boolean): HTMLElement {
 	const asterisk = dom.setAttribute(
-		dom.setText(dom.createElement('button', 'playtime-asterisk') as HTMLButtonElement, '*'),
+		dom.setText(dom.createElement('button', 'playtime-asterisk'), '*'),
 		'aria-label',
 		'Recently released, show playtime note'
-	) as HTMLButtonElement;
+	);
 
 	const tooltip = dom.createElement('div', 'rarity-tooltip');
 	const line1 = dom.setText(

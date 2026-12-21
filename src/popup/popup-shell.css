@@ -6,7 +6,10 @@ body {
 }
 
 body {
-	max-height: 600px;
-	overflow-y: auto;
+	height: 580px;
 	background: transparent;
+}
+
+#root {
+	height: 100%;
 }

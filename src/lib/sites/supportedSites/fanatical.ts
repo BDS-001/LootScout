@@ -1,0 +1,80 @@
+import browser, { type Tabs } from 'webextension-polyfill';
+import { FANATICAL_SITE } from '../../constants/supportedSites';
+import { ActiveGame } from '../types';
+
+export const FANATICAL_HOST = 'www.fanatical.com';
+const GAME_PATH_PATTERN = /^\/[a-z-]+\/game\/(?<slug>[\w-]+)/;
+
+interface FanaticalProduct {
+	name: string;
+	drm_string: string;
+	steam: { type: string; id: number };
+	price: Record<string, number>;
+	currentPrice: Record<string, number>;
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null;
+}
+
+function isPriceMap(value: unknown): value is Record<string, number> {
+	return isObject(value) && Object.values(value).every((price) => typeof price === 'number');
+}
+
+function isFanaticalProduct(value: unknown): value is FanaticalProduct {
+	return (
+		isObject(value) &&
+		typeof value.name === 'string' &&
+		typeof value.drm_string === 'string' &&
+		isObject(value.steam) &&
+		typeof value.steam.type === 'string' &&
+		typeof value.steam.id === 'number' &&
+		isPriceMap(value.price) &&
+		isPriceMap(value.currentPrice)
+	);
+}
+
+export function parseFanaticalSlug(url: string | undefined): string | null {
+	if (!url || !URL.canParse(url)) return null;
+
+	const { hostname, pathname } = new URL(url);
+	if (hostname !== FANATICAL_HOST) return null;
+
+	return GAME_PATH_PATTERN.exec(pathname)?.groups?.slug ?? null;
+}
+
+async function requestProductInPage(productSlug: string): Promise<unknown> {
+	const response = await fetch(
+		`${location.origin}/api/products-group/${encodeURIComponent(productSlug)}/en`
+	);
+	return response.ok ? response.json() : null;
+}
+
+async function fetchProduct(tabId: number, slug: string): Promise<unknown> {
+	const [mainFrame] = await browser.scripting.executeScript({
+		target: { tabId },
+		func: requestProductInPage,
+		args: [slug],
+	});
+
+	return mainFrame?.result;
+}
+
+export async function detectFanaticalGame(tab: Tabs.Tab): Promise<ActiveGame | null> {
+	const slug = parseFanaticalSlug(tab.url);
+	if (!slug || tab.id === undefined) return null;
+
+	const product = await fetchProduct(tab.id, slug);
+	if (!isFanaticalProduct(product)) return null;
+	if (product.drm_string !== 'steam' || product.steam.type !== 'app') return null;
+
+	return {
+		appId: String(product.steam.id),
+		appName: product.name,
+		store: {
+			name: FANATICAL_SITE.name,
+			listPrices: product.price,
+			salePrices: product.currentPrice,
+		},
+	};
+}

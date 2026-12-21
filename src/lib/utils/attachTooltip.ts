@@ -8,8 +8,10 @@ let tooltipCount = 0;
  * closes on Esc, outside click, mouse leave (after a short delay so the pointer can
  * move onto the tooltip) and blur. Append `tooltip` next to `trigger` in the DOM.
  */
-export function attachTooltip(trigger: HTMLButtonElement, tooltip: HTMLElement): void {
+export function attachTooltip(trigger: HTMLButtonElement, tooltip: HTMLElement): () => void {
 	const id = `lootscout-tooltip-${tooltipCount++}`;
+	const listeners = new AbortController();
+	const { signal } = listeners;
 	let closeTimer: number | undefined;
 
 	tooltip.id = id;
@@ -51,14 +53,23 @@ export function attachTooltip(trigger: HTMLButtonElement, tooltip: HTMLElement):
 	};
 
 	for (const el of [trigger, tooltip]) {
-		el.addEventListener('mouseenter', open);
-		el.addEventListener('mouseleave', scheduleClose);
+		el.addEventListener('mouseenter', open, { signal });
+		el.addEventListener('mouseleave', scheduleClose, { signal });
 	}
-	trigger.addEventListener('focus', open);
-	trigger.addEventListener('blur', scheduleClose);
+	trigger.addEventListener('focus', open, { signal });
+	trigger.addEventListener('blur', scheduleClose, { signal });
 
 	// The popover is the source of truth: Esc and outside clicks close it too
-	tooltip.addEventListener('toggle', (event) => {
-		trigger.setAttribute('aria-expanded', String((event as ToggleEvent).newState === 'open'));
-	});
+	tooltip.addEventListener(
+		'toggle',
+		() => {
+			trigger.setAttribute('aria-expanded', String(tooltip.matches(':popover-open')));
+		},
+		{ signal }
+	);
+
+	return () => {
+		window.clearTimeout(closeTimer);
+		listeners.abort();
+	};
 }

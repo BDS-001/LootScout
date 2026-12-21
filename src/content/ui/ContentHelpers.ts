@@ -1,5 +1,4 @@
 import { dom, setText, addChild, setAttribute } from '../utils/DomBuilder';
-import { ApiError } from '../../lib/shared/types';
 
 export function createFooter(
 	links: Array<{ url: string; text: string }>,
@@ -47,17 +46,4 @@ export function createSimpleFooter(): HTMLElement {
 		[{ url: 'https://store.steampowered.com/', text: 'Steam' }],
 		'Not affiliated with Valve Corporation.'
 	);
-}
-
-export function getErrorDetails(error?: ApiError): string | null {
-	if (!error) return null;
-
-	const errorMessages: Record<number, string> = {
-		429: 'Rate limit exceeded. Please try again in a few minutes.',
-		404: 'Game not found in our database.',
-		500: 'Server error. Our team has been notified.',
-		401: 'Authentication failed. Please check extension settings.',
-	};
-
-	return errorMessages[error.code] || (error.code ? `Error code: ${error.code}` : null);
 }

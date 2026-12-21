@@ -1,35 +1,13 @@
 import { ProcessedGameData, ApiError } from '../../lib/shared/types';
 import { formatPrice } from '../../lib/utils/PriceUtils';
 import { createRarityComponent } from './RarityComponent';
-import { getYouTubeUrl } from '../utils/youtube';
-import { getHltbUrl } from '../utils/hltb';
-import { getSteamDbUrl } from '../utils/steamDb';
 import { dom, setText, addChild, onClick, setAttribute } from '../utils/DomBuilder';
-import { createStandardFooter, createSimpleFooter, getErrorDetails } from './ContentHelpers';
-import { isRecentlyReleased } from '../utils/gameAge';
+import { createStandardFooter, createSimpleFooter } from './ContentHelpers';
+import { isRecentlyReleased } from '../../lib/utils/gameAge';
+import { getResourceLinks } from '../../lib/utils/resourceLinks';
+import { getErrorDetails, getUserFriendlyError } from '../../lib/utils/errorMessages';
 import { STEAM_PERMISSION_INSTRUCTIONS } from '../../lib/constants/messages';
 import { getSafeGgDealsUrl } from '../../lib/validators/ggDealsUrl';
-
-const DEFAULT_ERROR_MESSAGE =
-	'There was an error getting the pricing information. Please try again in a few minutes.';
-
-function getUserFriendlyError(error?: ApiError): string {
-	if (!error) return DEFAULT_ERROR_MESSAGE;
-
-	if (error.code === 429) {
-		return 'Rate limit reached. Add your own GG.deals API key in the extension settings to avoid this, or try again in a few minutes.';
-	}
-
-	if (error.name === 'MissingSteamPermission') {
-		return STEAM_PERMISSION_INSTRUCTIONS;
-	}
-
-	if (error.name?.includes('GG.deals') && !error.code) {
-		return 'Unable to connect to pricing service. Adding your own GG.deals API key may help avoid connection issues.';
-	}
-
-	return error.message || DEFAULT_ERROR_MESSAGE;
-}
 
 function createMissingPermissionContent(gameTitle?: string, appId?: string): HTMLElement {
 	const section = addChild(
@@ -191,18 +169,14 @@ function createComparison(
 }
 
 function createResourcesSection(gameTitle: string, appId: string): HTMLElement {
-	const links = [
-		{ url: getHltbUrl(gameTitle), text: 'How Long to Beat' },
-		{ url: getYouTubeUrl(gameTitle), text: 'YouTube' },
-		{ url: getSteamDbUrl(appId), text: 'SteamDB' },
-	];
-
 	return addChild(
 		dom.div('deal_section'),
 		setText(dom.div('deal_header'), 'Additional Resources'),
 		addChild(
 			dom.div('additional_resources'),
-			...links.map((link) => createExternalLink(link.url, 'linkbar', link.text))
+			...getResourceLinks(gameTitle, appId).map((link) =>
+				createExternalLink(link.url, 'linkbar', link.text)
+			)
 		)
 	);
 }

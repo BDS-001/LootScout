@@ -1,0 +1,11 @@
+export interface StoreListing {
+	name: string;
+	listPrices: Record<string, number>;
+	salePrices: Record<string, number>;
+}
+
+export interface ActiveGame {
+	appId: string;
+	appName: string | null;
+	store?: StoreListing;
+}

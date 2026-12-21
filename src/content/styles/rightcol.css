@@ -127,19 +127,19 @@
 		font-style: italic;
 	}
 
-	.steam_current_best {
+	.store_current_best {
 		color: var(--color-steam-green);
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-semibold);
 	}
 
-	.steam_historical_low {
+	.store_historical_low {
 		color: var(--color-steam-orange);
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-semibold);
 	}
 
-	.steam_better_elsewhere {
+	.store_better_elsewhere {
 		color: var(--color-steam-red);
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-semibold);
