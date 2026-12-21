@@ -194,30 +194,30 @@ export default function Popup() {
 
 	return (
 		<div className="popup-container">
-			<div className="header">
+			<header className="header">
 				<a
 					href="https://store.steampowered.com/"
 					target="_blank"
 					rel="noopener noreferrer"
 					className="steam-shortcut-button"
-					title="Open Steam Store"
 				>
 					Steam
 				</a>
 				<div className="title-section">
-					<img src="/icon/lootscout64.png" alt="LootScout" className="popup-icon" />
+					<img src="/icon/lootscout64.png" alt="" className="popup-icon" />
 					<div className="header-text">
 						<h1 className="popup-title">LootScout</h1>
 						<p className="popup-description">
-							Compares Steam prices with current & historical best deals - rated with 9 rarity levels
+							Compares Steam prices with current & historical best deals - rated with 9 rarity
+							levels
 						</p>
 					</div>
 				</div>
-			</div>
+			</header>
 
-			<div className="settings-section">{settingsContent}</div>
+			<main className="settings-section">{settingsContent}</main>
 
-			<div className="footer">
+			<footer className="footer">
 				<div className="footer-links">
 					<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
 						Source Code
@@ -246,7 +246,7 @@ export default function Popup() {
 					</button>
 					<span className="footer-version">v{VERSION}</span>
 				</div>
-			</div>
+			</footer>
 		</div>
 	);
 }

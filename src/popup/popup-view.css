@@ -27,7 +27,7 @@
 	border: 1px solid var(--border-accent);
 	border-radius: var(--border-radius);
 	color: var(--link-color);
-	font-size: 11px;
+	font-size: 0.6875rem;
 	font-weight: 600;
 	text-decoration: none;
 	transition: var(--transition);
@@ -56,14 +56,14 @@
 }
 
 .popup-title {
-	font-size: 16px;
+	font-size: 1rem;
 	font-weight: 700;
 	margin-bottom: 3px;
 	color: var(--text-accent-bright);
 }
 
 .popup-description {
-	font-size: 12px;
+	font-size: 0.75rem;
 	color: var(--text-secondary);
 	line-height: 1.3;
 }
@@ -81,7 +81,7 @@
 	border: 1px solid var(--fantasy-amber);
 	border-radius: var(--border-radius);
 	color: var(--text-primary);
-	font-size: 12px;
+	font-size: 0.75rem;
 	line-height: 1.4;
 	padding: 10px 12px;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -89,7 +89,7 @@
 
 .settings-loading {
 	text-align: center;
-	font-size: 13px;
+	font-size: 0.8125rem;
 	color: var(--text-muted);
 	padding: 20px 0;
 }
@@ -101,7 +101,7 @@
 }
 
 .settings-locked-description {
-	font-size: 12px;
+	font-size: 0.75rem;
 	color: var(--text-secondary);
 	line-height: 1.4;
 }
@@ -118,7 +118,7 @@
 	border-radius: var(--border-radius);
 	background: var(--fantasy-amber);
 	color: var(--bg-primary);
-	font-size: 13px;
+	font-size: 0.8125rem;
 	font-weight: 600;
 	cursor: pointer;
 	transition: var(--transition);
@@ -151,14 +151,14 @@
 
 .setting-label {
 	display: block;
-	font-size: 14px;
+	font-size: 0.875rem;
 	font-weight: 600;
 	margin-bottom: 4px;
 	color: var(--text-accent-soft);
 }
 
 .setting-description {
-	font-size: 11px;
+	font-size: 0.6875rem;
 	color: var(--text-muted);
 	margin-bottom: 6px;
 	line-height: 1.3;
@@ -178,7 +178,7 @@
 
 .footer-link,
 .footer-version {
-	font-size: 12px;
+	font-size: 0.75rem;
 	line-height: 1.4;
 }
 
@@ -186,6 +186,9 @@
 	background: none;
 	border: none;
 	padding: 0;
+	min-height: 24px;
+	display: inline-flex;
+	align-items: center;
 	font-family: inherit;
 	font-weight: 500;
 	color: var(--link-color);

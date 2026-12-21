@@ -144,6 +144,7 @@ export default function ModifierSettings() {
 						{hasErrors && 'Fix the errors below to save'}
 					</span>
 					<button
+						type="button"
 						className="modifier-reset-btn"
 						onClick={() => resetSection(type)}
 						aria-label={`Reset to default: ${sectionName}`}
@@ -267,6 +268,7 @@ export default function ModifierSettings() {
 
 			<div className="modifier-save-row">
 				<button
+					type="button"
 					className="modifier-save-btn"
 					onClick={() => void handleSave()}
 					disabled={!isDirty || !validSettings}

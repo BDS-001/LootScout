@@ -56,9 +56,10 @@ export default function ApiKeyInput() {
 	if (hasSavedKey) {
 		return (
 			<div>
-				<label className="api-key-label">API Key (Optional)</label>
+				<p className="api-key-label">API Key (Optional)</p>
 				<p className="api-key-description">Your API key is active.</p>
 				<button
+					type="button"
 					onClick={handleRemove}
 					className={`api-key-remove-button ${confirmingRemove ? 'confirming' : ''}`}
 				>
@@ -84,13 +85,21 @@ export default function ApiKeyInput() {
 					onChange={(e) => setApiKey(e.target.value)}
 					placeholder="Enter your GG.deals API key"
 					disabled={isTestingKey}
+					autoComplete="off"
+					spellCheck={false}
+					autoCapitalize="none"
 					className="form-input api-key-input"
 				/>
-				<button onClick={testApiKey} disabled={isTestingKey} className="api-key-apply-button">
+				<button
+					type="button"
+					onClick={testApiKey}
+					disabled={isTestingKey}
+					className="api-key-apply-button"
+				>
 					{isTestingKey ? 'Testing...' : 'Apply'}
 				</button>
 			</div>
-			{testStatus && <p className="api-key-test-status">{testStatus}</p>}
+			<div role="status">{testStatus && <p className="api-key-test-status">{testStatus}</p>}</div>
 		</div>
 	);
 }

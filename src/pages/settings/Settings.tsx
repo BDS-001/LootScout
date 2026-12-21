@@ -5,9 +5,9 @@ import ModifierSettings from '../../lib/components/ModifierSettings';
 
 export default function Settings() {
 	return (
-		<div className="settings-page">
+		<main className="settings-page">
 			<div className="settings-header">
-				<img src="/icon/lootscout64.png" alt="LootScout" className="settings-icon" />
+				<img src="/icon/lootscout64.png" alt="" className="settings-icon" />
 				<h1 className="settings-title">LootScout Settings</h1>
 			</div>
 
@@ -26,6 +26,6 @@ export default function Settings() {
 				</p>
 				<ModifierSettings />
 			</div>
-		</div>
+		</main>
 	);
 }

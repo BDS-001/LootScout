@@ -75,7 +75,7 @@ html {
 .nav-links a {
 	padding: 6px 12px;
 	border-radius: var(--border-radius);
-	font-size: 14px;
+	font-size: 0.875rem;
 	font-weight: 500;
 	color: var(--text-secondary);
 }
@@ -103,7 +103,7 @@ html {
 }
 
 .hero-title {
-	font-size: clamp(40px, 7vw, 60px);
+	font-size: clamp(2.5rem, 7vw, 3.75rem);
 	font-weight: 800;
 	line-height: 1.1;
 	color: var(--text-accent-bright);
@@ -111,13 +111,13 @@ html {
 }
 
 .hero-subtitle {
-	font-size: clamp(18px, 2.5vw, 22px);
+	font-size: clamp(1.125rem, 2.5vw, 1.375rem);
 	font-weight: 500;
 	margin-bottom: 16px;
 }
 
 .hero-description {
-	font-size: 17px;
+	font-size: 1.0625rem;
 	color: var(--text-secondary);
 	max-width: 520px;
 	margin: 0 auto;
@@ -149,7 +149,7 @@ html {
 }
 
 .section h2 {
-	font-size: clamp(26px, 4vw, 34px);
+	font-size: clamp(1.625rem, 4vw, 2.125rem);
 	font-weight: 700;
 	line-height: 1.2;
 	color: var(--text-accent-bright);
@@ -176,7 +176,7 @@ html {
 
 .subtitle {
 	margin-top: 16px;
-	font-size: 16px;
+	font-size: 1rem;
 	color: var(--text-secondary);
 }
 
@@ -197,20 +197,20 @@ html {
 .feature-num {
 	display: block;
 	margin-bottom: 12px;
-	font-size: 28px;
+	font-size: 1.75rem;
 	font-weight: 800;
 	line-height: 1;
 	color: var(--fantasy-amber);
 }
 
 .feature h3 {
-	font-size: 16px;
+	font-size: 1rem;
 	font-weight: 700;
 	margin-bottom: 8px;
 }
 
 .feature p {
-	font-size: 14px;
+	font-size: 0.875rem;
 	color: var(--text-secondary);
 }
 
@@ -270,12 +270,12 @@ html {
 
 .rarity-name {
 	flex: 1;
-	font-size: 15px;
+	font-size: 0.9375rem;
 	font-weight: 600;
 }
 
 .rarity-range {
-	font-size: 14px;
+	font-size: 0.875rem;
 	color: var(--text-muted);
 }
 
@@ -294,14 +294,14 @@ html {
 }
 
 .card h3 {
-	font-size: 17px;
+	font-size: 1.0625rem;
 	font-weight: 700;
 	color: var(--text-accent);
 	margin-bottom: 4px;
 }
 
 .card p {
-	font-size: 14px;
+	font-size: 0.875rem;
 	color: var(--text-secondary);
 }
 
@@ -469,13 +469,13 @@ html {
 }
 
 .effect span:first-child {
-	font-size: 14px;
+	font-size: 0.875rem;
 	font-weight: 600;
 	color: var(--effect-color);
 }
 
 .effect span:last-child {
-	font-size: 13px;
+	font-size: 0.8125rem;
 	color: var(--text-secondary);
 	text-align: right;
 }
@@ -516,7 +516,7 @@ html {
 	justify-content: space-between;
 	gap: 16px;
 	padding: 16px 20px;
-	font-size: 16px;
+	font-size: 1rem;
 	font-weight: 600;
 	cursor: pointer;
 	list-style: none;
@@ -529,7 +529,7 @@ html {
 .faq-item summary::after {
 	content: '+';
 	flex-shrink: 0;
-	font-size: 22px;
+	font-size: 1.375rem;
 	line-height: 1;
 	color: var(--fantasy-amber);
 }
@@ -544,7 +544,7 @@ html {
 
 .faq-item p {
 	padding: 0 20px 18px;
-	font-size: 15px;
+	font-size: 0.9375rem;
 	color: var(--text-secondary);
 }
 
@@ -575,7 +575,7 @@ html {
 }
 
 .footer-links a {
-	font-size: 15px;
+	font-size: 0.9375rem;
 	font-weight: 500;
 	color: var(--link-color);
 }
@@ -586,7 +586,7 @@ html {
 }
 
 .footer-disclaimer {
-	font-size: 13px;
+	font-size: 0.8125rem;
 	color: var(--text-muted);
 }
 

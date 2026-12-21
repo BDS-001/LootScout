@@ -1,5 +1,7 @@
 /* Cohesive Fantasy Theme - Based on App Icon */
 :root {
+	color-scheme: dark;
+
 	/* Core fantasy palette */
 	--fantasy-midnight: #1a1f2e;
 	--fantasy-charcoal: #2a2f3d;
@@ -62,7 +64,7 @@ body {
 	border-radius: var(--border-radius);
 	background: var(--bg-primary);
 	color: var(--text-primary);
-	font-size: 13px;
+	font-size: 0.8125rem;
 	transition: var(--transition);
 }
 

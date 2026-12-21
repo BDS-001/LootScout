@@ -37,7 +37,8 @@ export function onClick(element: HTMLElement, handler: (event: MouseEvent) => vo
 export const dom = {
 	div: (className?: string) => createElement('div', className),
 	span: (className?: string) => createElement('span', className),
-	button: (className?: string) => createElement('button', className),
+	button: (className?: string) =>
+		setAttribute(createElement('button', className), 'type', 'button'),
 	a: (href: string, className?: string) =>
 		setAttribute(createElement('a', className), 'href', href),
 };

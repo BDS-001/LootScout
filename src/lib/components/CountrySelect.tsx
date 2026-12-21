@@ -39,14 +39,14 @@ export default function CountrySelect() {
 
 	return (
 		<div>
-			<label htmlFor="country-select" className="country-select-label">
-				Change Country{' '}
-				{hasChanged && (
-					<>
-						- <span className="reload-hint">reload page to update</span>
-					</>
-				)}
-			</label>
+			<div className="country-select-header">
+				<label htmlFor="country-select" className="country-select-label">
+					Change Country
+				</label>
+				<span className="reload-hint" role="status">
+					{hasChanged && 'Reload page to update'}
+				</span>
+			</div>
 			<select
 				id="country-select"
 				value={selectedCountry}

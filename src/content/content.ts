@@ -76,7 +76,4 @@ async function initializeContentScript(): Promise<void> {
 	}
 }
 
-// Entry Point
-if (window.location.href.includes('store.steampowered.com/app/')) {
-	initializeContentScript();
-}
+void initializeContentScript();
