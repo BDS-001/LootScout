@@ -130,13 +130,33 @@ function createDealSection(
 	return section;
 }
 
+function createExternalLink(url: string, className: string, text: string): HTMLElement {
+	return addChild(
+		setAttribute(
+			setAttribute(dom.a(url, className), 'target', '_blank'),
+			'rel',
+			'noopener noreferrer'
+		),
+		setText(dom.span(), text)
+	);
+}
+
+function createViewDealsButton(url: string): HTMLElement | null {
+	const safeUrl = getSafeGgDealsUrl(url);
+	if (!safeUrl) return null;
+
+	return addChild(
+		dom.div('view_deals'),
+		createExternalLink(safeUrl, 'btnv6_blue_hoverfade btn_medium', 'View Deals')
+	);
+}
+
 function createComparison(
 	steamPrice: number,
 	dealPrice: number,
 	savings: number,
 	currency: string,
-	discount: number,
-	url: string
+	discount: number
 ): HTMLElement {
 	const container = dom.div();
 
@@ -167,31 +187,7 @@ function createComparison(
 		);
 	}
 
-	addChild(container, comparisonDiv);
-
-	const safeUrl = getSafeGgDealsUrl(url);
-	if (safeUrl) {
-		addChild(
-			container,
-			addChild(
-				dom.div('deal_button'),
-				addChild(
-					setAttribute(
-						setAttribute(
-							setAttribute(dom.a(safeUrl), 'target', '_blank'),
-							'rel',
-							'noopener noreferrer'
-						),
-						'class',
-						'btnv6_blue_hoverfade btn_medium'
-					),
-					setText(dom.span(), 'View Deals')
-				)
-			)
-		);
-	}
-
-	return container;
+	return addChild(container, comparisonDiv);
 }
 
 function createResourcesSection(gameTitle: string, appId: string): HTMLElement {
@@ -201,30 +197,13 @@ function createResourcesSection(gameTitle: string, appId: string): HTMLElement {
 		{ url: getSteamDbUrl(appId), text: 'SteamDB' },
 	];
 
-	const resourcesContainer = dom.div('additional_resources');
-
-	links.forEach((link) => {
-		addChild(
-			resourcesContainer,
-			addChild(
-				setAttribute(
-					setAttribute(
-						setAttribute(dom.a(link.url), 'target', '_blank'),
-						'rel',
-						'noopener noreferrer'
-					),
-					'class',
-					'linkbar'
-				),
-				setText(dom.span(), link.text)
-			)
-		);
-	});
-
 	return addChild(
 		dom.div('deal_section'),
 		setText(dom.div('deal_header'), 'Additional Resources'),
-		resourcesContainer
+		addChild(
+			dom.div('additional_resources'),
+			...links.map((link) => createExternalLink(link.url, 'linkbar', link.text))
+		)
 	);
 }
 
@@ -330,8 +309,7 @@ export async function createSuccessContent(gameData: ProcessedGameData): Promise
 				deal.currentBest,
 				currentBest.savings,
 				deal.currency,
-				currentBest.discount,
-				deal.url
+				currentBest.discount
 			),
 			rarities[1]
 		),
@@ -346,11 +324,11 @@ export async function createSuccessContent(gameData: ProcessedGameData): Promise
 				deal.historicalBest,
 				historicalBest.savings,
 				deal.currency,
-				historicalBest.discount,
-				deal.url
+				historicalBest.discount
 			),
 			rarities[2]
 		),
+		createViewDealsButton(deal.url),
 		createResourcesSection(gameData.title, gameData.appId),
 		createStandardFooter(),
 	];

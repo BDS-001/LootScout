@@ -112,6 +112,15 @@
 		margin-top: var(--spacing-base);
 	}
 
+	.view_deals {
+		margin-bottom: var(--spacing-lg);
+	}
+
+	.view_deals a {
+		display: block;
+		text-align: center;
+	}
+
 	.steam_comparison {
 		color: var(--color-steam-gray);
 		font-size: var(--font-size-sm);
