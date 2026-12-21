@@ -56,12 +56,16 @@
 
 .rarity-mythic {
 	color: var(--rarity-mythic);
-	animation: text-glow 3.5s ease-in-out infinite;
+	text-shadow:
+		0 0 8px currentColor,
+		0 0 15px currentColor;
 }
 
 .rarity-exotic {
 	color: var(--rarity-exotic);
-	animation: text-glow 4s ease-in-out infinite;
+	text-shadow:
+		0 0 8px currentColor,
+		0 0 15px currentColor;
 }
 
 .rarity-iridescent {
@@ -69,7 +73,35 @@
 	background-clip: text;
 	-webkit-background-clip: text;
 	-webkit-text-fill-color: transparent;
-	animation: iridescent-shimmer 3s ease-in-out infinite alternate;
+	filter: drop-shadow(0 0 8px rgba(255, 107, 107, 0.8));
+}
+
+/* Glow and shimmer only animate when the user hasn't asked for reduced motion;
+   the static glows above are the reduced-motion look. */
+@media (prefers-reduced-motion: no-preference) {
+	.rarity-mythic {
+		animation: text-glow 3.5s ease-in-out infinite;
+	}
+
+	.rarity-exotic {
+		animation: text-glow 4s ease-in-out infinite;
+	}
+
+	.rarity-iridescent {
+		animation: iridescent-shimmer 3s ease-in-out infinite alternate;
+	}
+
+	.rarity-mythic-border {
+		animation: box-glow 3.5s ease-in-out infinite;
+	}
+
+	.rarity-exotic-border {
+		animation: box-glow 4s ease-in-out infinite;
+	}
+
+	.rarity-iridescent-border {
+		animation: iridescent-shimmer 3s ease-in-out infinite alternate;
+	}
 }
 
 /* Iridescent shimmer animation */
@@ -177,16 +209,20 @@
 
 .rarity-mythic-border {
 	border: var(--border-width) solid var(--rarity-mythic);
-	animation: box-glow 3.5s ease-in-out infinite;
+	box-shadow:
+		0 0 8px currentColor,
+		0 0 15px currentColor;
 }
 
 .rarity-exotic-border {
 	border: var(--border-width) solid var(--rarity-exotic);
-	animation: box-glow 4s ease-in-out infinite;
+	box-shadow:
+		0 0 8px currentColor,
+		0 0 15px currentColor;
 }
 
 .rarity-iridescent-border {
 	border: var(--border-width) solid;
 	border-image: var(--rarity-iridescent) 1;
-	animation: iridescent-shimmer 3s ease-in-out infinite alternate;
+	filter: drop-shadow(0 0 8px rgba(255, 107, 107, 0.8));
 }

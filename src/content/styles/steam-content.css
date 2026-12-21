@@ -102,11 +102,17 @@
 }
 
 .load:after {
-	content: '';
+	content: '...';
 	visibility: visible;
 	position: absolute;
 	left: 0;
-	animation: load 1.5s infinite;
+}
+
+/* Animated dots only when the user hasn't asked for reduced motion; otherwise static "..." */
+@media (prefers-reduced-motion: no-preference) {
+	.load:after {
+		animation: load 1.5s infinite;
+	}
 }
 
 @keyframes load {

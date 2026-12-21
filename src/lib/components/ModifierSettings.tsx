@@ -104,6 +104,7 @@ export default function ModifierSettings() {
 	const renderSection = (type: ModifierType, config: ModifierConfig | undefined) => {
 		if (!config) return null;
 		const isPlaytime = type === 'playtime';
+		const sectionName = isPlaytime ? 'Playtime' : 'Review score';
 
 		return (
 			<div className="modifier-section">
@@ -120,7 +121,11 @@ export default function ModifierSettings() {
 							{isPlaytime ? 'Include Playtime' : 'Include Review Score'}
 						</span>
 					</label>
-					<button className="modifier-reset-btn" onClick={() => resetSection(type)}>
+					<button
+						className="modifier-reset-btn"
+						onClick={() => resetSection(type)}
+						aria-label={`Reset to default: ${sectionName}`}
+					>
 						Reset to default
 					</button>
 				</div>
@@ -137,6 +142,7 @@ export default function ModifierSettings() {
 							const mod = config[key];
 							const isBonus = key === 'criticalBonus' || key === 'bonus';
 							const effectOptions = isBonus ? BONUS_OPTIONS : PENALTY_OPTIONS;
+							const tierName = `${MODIFIER_LABELS[key]} (${sectionName})`;
 							return (
 								<div
 									key={key}
@@ -146,6 +152,7 @@ export default function ModifierSettings() {
 										type="checkbox"
 										checked={mod.active}
 										onChange={(e) => updateModifierField(type, key, 'active', e.target.checked)}
+										aria-label={`Enable ${tierName}`}
 										className="modifier-tier-checkbox"
 									/>
 
@@ -164,6 +171,7 @@ export default function ModifierSettings() {
 												min={0}
 												step={1}
 												disabled={!mod.active}
+												aria-label={`${tierName} threshold, ${isBonus ? 'at least' : 'at most'}, hours`}
 												onChange={(e) => {
 													const val = parseInt(e.target.value, 10);
 													if (!isNaN(val) && val >= 0)
@@ -175,6 +183,7 @@ export default function ModifierSettings() {
 											<select
 												value={mod.threshold}
 												disabled={!mod.active}
+												aria-label={`${tierName} threshold, ${isBonus ? 'at least' : 'at most'}`}
 												onChange={(e) =>
 													updateModifierField(type, key, 'threshold', Number(e.target.value))
 												}
@@ -194,6 +203,7 @@ export default function ModifierSettings() {
 										<select
 											value={mod.effect}
 											disabled={!mod.active}
+											aria-label={`${tierName} rarity change, in tiers`}
 											onChange={(e) =>
 												updateModifierField(type, key, 'effect', Number(e.target.value))
 											}

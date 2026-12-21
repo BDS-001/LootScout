@@ -8,6 +8,7 @@ import { dom, setText, addChild, onClick, setAttribute } from '../utils/DomBuild
 import { createStandardFooter, createSimpleFooter, getErrorDetails } from './ContentHelpers';
 import { isRecentlyReleased } from '../utils/gameAge';
 import { STEAM_PERMISSION_INSTRUCTIONS } from '../../lib/constants/messages';
+import { getSafeGgDealsUrl } from '../../lib/validators/ggDealsUrl';
 
 const DEFAULT_ERROR_MESSAGE =
 	'There was an error getting the pricing information. Please try again in a few minutes.';
@@ -50,11 +51,7 @@ function createMissingPermissionContent(gameTitle?: string, appId?: string): HTM
 }
 
 export function createLoadingContent(): HTMLElement {
-	const loadingText = addChild(
-		dom.span(),
-		'Scouting for deals',
-		setText(dom.span('load'), '...')
-	);
+	const loadingText = addChild(dom.span(), 'Scouting for deals', setText(dom.span('load'), '...'));
 
 	return addChild(
 		dom.div('deal_section'),
@@ -172,20 +169,27 @@ function createComparison(
 
 	addChild(container, comparisonDiv);
 
-	addChild(
-		container,
+	const safeUrl = getSafeGgDealsUrl(url);
+	if (safeUrl) {
 		addChild(
-			dom.div('deal_button'),
+			container,
 			addChild(
-				setAttribute(
-					setAttribute(setAttribute(dom.a(url), 'target', '_blank'), 'rel', 'noopener noreferrer'),
-					'class',
-					'btnv6_blue_hoverfade btn_medium'
-				),
-				setText(dom.span(), 'View Deals')
+				dom.div('deal_button'),
+				addChild(
+					setAttribute(
+						setAttribute(
+							setAttribute(dom.a(safeUrl), 'target', '_blank'),
+							'rel',
+							'noopener noreferrer'
+						),
+						'class',
+						'btnv6_blue_hoverfade btn_medium'
+					),
+					setText(dom.span(), 'View Deals')
+				)
 			)
-		)
-	);
+		);
+	}
 
 	return container;
 }

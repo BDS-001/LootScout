@@ -1,6 +1,11 @@
 html {
-	scroll-behavior: smooth;
 	scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
 
 .page {
@@ -322,17 +327,38 @@ html {
 
 .rarity-mythic {
 	background: var(--rarity-mythic);
-	animation: mythic-glow 3.5s ease-in-out infinite;
+	box-shadow:
+		0 2px 8px rgba(0, 0, 0, 0.3),
+		0 0 8px var(--rarity-mythic),
+		0 0 15px var(--rarity-mythic);
 }
 
 .rarity-exotic {
 	background: var(--rarity-exotic);
-	animation: exotic-glow 4s ease-in-out infinite;
+	box-shadow:
+		0 2px 8px rgba(0, 0, 0, 0.3),
+		0 0 8px var(--rarity-exotic),
+		0 0 15px var(--rarity-exotic);
 }
 
 .rarity-iridescent {
 	background: var(--rarity-iridescent);
-	animation: iridescent-glow 3s ease-in-out infinite alternate;
+}
+
+/* Glow animations only run when the user hasn't asked for reduced motion;
+   the static shadows above are the reduced-motion look. */
+@media (prefers-reduced-motion: no-preference) {
+	.rarity-mythic {
+		animation: mythic-glow 3.5s ease-in-out infinite;
+	}
+
+	.rarity-exotic {
+		animation: exotic-glow 4s ease-in-out infinite;
+	}
+
+	.rarity-iridescent {
+		animation: iridescent-glow 3s ease-in-out infinite alternate;
+	}
 }
 
 /* Glow Animations */
@@ -410,14 +436,17 @@ html {
 }
 .rarity-bar .rarity-mythic {
 	background: var(--rarity-mythic);
+	box-shadow: none;
 	animation: none;
 }
 .rarity-bar .rarity-exotic {
 	background: var(--rarity-exotic);
+	box-shadow: none;
 	animation: none;
 }
 .rarity-bar .rarity-iridescent {
 	background: var(--rarity-iridescent);
+	filter: none;
 	animation: none;
 }
 
