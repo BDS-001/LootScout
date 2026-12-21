@@ -5,8 +5,9 @@ import { DEFAULT_SETTINGS } from '../constants/defaultSettings';
 import { debug } from '../utils/debug';
 import type { ModifierSettings as ModifierSettingsType, ModifierConfig } from '../shared/types';
 import {
-	getPlaytimeValidationErrors,
-	getReviewValidationErrors,
+	getPlaytimeRowIssues,
+	getReviewRowIssues,
+	type SectionIssues,
 } from '../validators/modifierValidation';
 import { MAX_EFFECT_SHIFT, REVIEW_SCORE_LABELS } from '../constants/modifierConstraints';
 
@@ -31,11 +32,15 @@ export default function ModifierSettings() {
 	const [isDirty, setIsDirty] = useState(false);
 	const [savedFeedback, setSavedFeedback] = useState(false);
 
-	const playtimeErrors = modifierSettings
-		? getPlaytimeValidationErrors(modifierSettings.playtime)
-		: [];
-	const reviewErrors = modifierSettings ? getReviewValidationErrors(modifierSettings.review) : [];
-	const validSettings = playtimeErrors.length === 0 && reviewErrors.length === 0;
+	// Collapsed sections are ignored at runtime, so they can't block saving either
+	const playtimeIssues = modifierSettings?.playtime.active
+		? getPlaytimeRowIssues(modifierSettings.playtime)
+		: {};
+	const reviewIssues = modifierSettings?.review.active
+		? getReviewRowIssues(modifierSettings.review)
+		: {};
+	const validSettings =
+		Object.keys(playtimeIssues).length === 0 && Object.keys(reviewIssues).length === 0;
 
 	useEffect(() => {
 		const loadInitialSettings = async () => {
@@ -101,10 +106,24 @@ export default function ModifierSettings() {
 		}
 	};
 
-	const renderSection = (type: ModifierType, config: ModifierConfig | undefined) => {
+	const renderSection = (
+		type: ModifierType,
+		config: ModifierConfig | undefined,
+		rowIssues: SectionIssues
+	) => {
 		if (!config) return null;
 		const isPlaytime = type === 'playtime';
 		const sectionName = isPlaytime ? 'Playtime' : 'Review score';
+		const hasErrors = Object.keys(rowIssues).length > 0;
+		const errorId = (key: ModifierKey) => `${type}-${key}-error`;
+		const validationProps = (key: ModifierKey, field: 'threshold' | 'effect') => {
+			const issues = rowIssues[key];
+			if (!issues?.[field]) return {};
+			return {
+				'aria-invalid': true,
+				...(issues.messages.length > 0 && { 'aria-describedby': errorId(key) }),
+			};
+		};
 
 		return (
 			<div className="modifier-section">
@@ -121,6 +140,9 @@ export default function ModifierSettings() {
 							{isPlaytime ? 'Include Playtime' : 'Include Review Score'}
 						</span>
 					</label>
+					<span className="modifier-section-error" aria-live="polite">
+						{hasErrors && 'Fix the errors below to save'}
+					</span>
 					<button
 						className="modifier-reset-btn"
 						onClick={() => resetSection(type)}
@@ -132,7 +154,7 @@ export default function ModifierSettings() {
 
 				{config.active && (
 					<div className="modifier-tiers">
-						<div className="modifier-tiers-header">
+						<div className="modifier-tiers-header" aria-hidden="true">
 							<span></span>
 							<span className="modifier-col-label">Tier</span>
 							<span className="modifier-col-label">Threshold</span>
@@ -172,6 +194,7 @@ export default function ModifierSettings() {
 												step={1}
 												disabled={!mod.active}
 												aria-label={`${tierName} threshold, ${isBonus ? 'at least' : 'at most'}, hours`}
+												{...validationProps(key, 'threshold')}
 												onChange={(e) => {
 													const val = parseInt(e.target.value, 10);
 													if (!isNaN(val) && val >= 0)
@@ -184,6 +207,7 @@ export default function ModifierSettings() {
 												value={mod.threshold}
 												disabled={!mod.active}
 												aria-label={`${tierName} threshold, ${isBonus ? 'at least' : 'at most'}`}
+												{...validationProps(key, 'threshold')}
 												onChange={(e) =>
 													updateModifierField(type, key, 'threshold', Number(e.target.value))
 												}
@@ -204,6 +228,7 @@ export default function ModifierSettings() {
 											value={mod.effect}
 											disabled={!mod.active}
 											aria-label={`${tierName} rarity change, in tiers`}
+											{...validationProps(key, 'effect')}
 											onChange={(e) =>
 												updateModifierField(type, key, 'effect', Number(e.target.value))
 											}
@@ -217,6 +242,13 @@ export default function ModifierSettings() {
 										</select>
 										<span className="modifier-input-unit">tiers</span>
 									</div>
+									{(rowIssues[key]?.messages.length ?? 0) > 0 && (
+										<div className="modifier-row-error" id={errorId(key)}>
+											{rowIssues[key]?.messages.map((message) => (
+												<p key={message}>{message}</p>
+											))}
+										</div>
+									)}
 								</div>
 							);
 						})}
@@ -229,35 +261,11 @@ export default function ModifierSettings() {
 	return (
 		<div className="modifier-settings">
 			<div className="modifier-settings-grid">
-				{renderSection('playtime', modifierSettings?.playtime)}
-				{renderSection('review', modifierSettings?.review)}
+				{renderSection('playtime', modifierSettings?.playtime, playtimeIssues)}
+				{renderSection('review', modifierSettings?.review, reviewIssues)}
 			</div>
 
 			<div className="modifier-save-row">
-				{(playtimeErrors.length > 0 || reviewErrors.length > 0) && (
-					<div className="modifier-validation-error">
-						{playtimeErrors.length > 0 && (
-							<div>
-								<span className="modifier-validation-section">Playtime</span>
-								<ul className="modifier-validation-list">
-									{playtimeErrors.map((e) => (
-										<li key={e}>{e}</li>
-									))}
-								</ul>
-							</div>
-						)}
-						{reviewErrors.length > 0 && (
-							<div>
-								<span className="modifier-validation-section">Review Score</span>
-								<ul className="modifier-validation-list">
-									{reviewErrors.map((e) => (
-										<li key={e}>{e}</li>
-									))}
-								</ul>
-							</div>
-						)}
-					</div>
-				)}
 				<button
 					className="modifier-save-btn"
 					onClick={() => void handleSave()}
@@ -265,6 +273,9 @@ export default function ModifierSettings() {
 				>
 					{savedFeedback ? 'Saved!' : 'Save Changes'}
 				</button>
+				<span role="status" className="visually-hidden">
+					{savedFeedback ? 'Settings saved' : ''}
+				</span>
 			</div>
 		</div>
 	);

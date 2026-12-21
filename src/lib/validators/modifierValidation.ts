@@ -7,6 +7,12 @@ import {
 } from '../constants/modifierConstraints';
 
 type ModifierKey = 'criticalBonus' | 'bonus' | 'penalty' | 'criticalPenalty';
+type ModifierField = 'threshold' | 'effect';
+
+interface ValidationIssue {
+	message: string;
+	fields: Array<{ key: ModifierKey; field: ModifierField }>;
+}
 
 const MODIFIER_ORDER: ModifierKey[] = ['criticalBonus', 'bonus', 'penalty', 'criticalPenalty'];
 
@@ -43,59 +49,112 @@ function validateModifiers(config: ModifierConfig, constraints: ModifierConstrai
 
 type ActiveModifier = ReturnType<typeof getActiveModifiersInOrder>[number];
 
-function getSingleModifierErrors(
+function getSingleModifierIssues(
 	{ key, modifier }: ActiveModifier,
 	constraints: ModifierConstraints
-): string[] {
+): ValidationIssue[] {
 	const { threshold, effect } = modifier;
 	const label = MODIFIER_LABELS[key];
-	const errors: string[] = [];
+	const issues: ValidationIssue[] = [];
 
 	if (threshold < constraints.threshold.min || threshold > constraints.threshold.max) {
-		errors.push(
-			`${label} threshold must be between ${constraints.threshold.min} and ${constraints.threshold.max}`
-		);
+		issues.push({
+			message: `${label} threshold must be between ${constraints.threshold.min} and ${constraints.threshold.max}`,
+			fields: [{ key, field: 'threshold' }],
+		});
 	}
 
 	if (!hasExpectedEffectDirection(key, effect)) {
 		const direction = POSITIVE_EFFECT_KEYS.has(key) ? 'positive' : 'negative';
-		errors.push(`${label} effect must be ${direction}`);
+		issues.push({
+			message: `${label} effect must be ${direction}`,
+			fields: [{ key, field: 'effect' }],
+		});
 	}
 
 	if (!isEffectWithinRange(effect)) {
-		errors.push(`${label} effect must be between -${MAX_EFFECT_SHIFT} and +${MAX_EFFECT_SHIFT}`);
+		issues.push({
+			message: `${label} effect must be between -${MAX_EFFECT_SHIFT} and +${MAX_EFFECT_SHIFT}`,
+			fields: [{ key, field: 'effect' }],
+		});
 	}
 
-	return errors;
+	return issues;
 }
 
-function getOrderingErrors(
+function getOrderingIssues(
 	prev: ActiveModifier,
 	current: ActiveModifier,
 	constraints: ModifierConstraints
-): string[] {
+): ValidationIssue[] {
 	const prevLabel = MODIFIER_LABELS[prev.key];
 	const label = MODIFIER_LABELS[current.key];
-	const errors: string[] = [];
+	const issues: ValidationIssue[] = [];
 
 	if (prev.modifier.threshold - current.modifier.threshold < constraints.threshold.step) {
-		errors.push(`${prevLabel} threshold must be higher than ${label} threshold`);
+		issues.push({
+			message: `${prevLabel} threshold must be higher than ${label} threshold`,
+			fields: [
+				{ key: prev.key, field: 'threshold' },
+				{ key: current.key, field: 'threshold' },
+			],
+		});
 	}
 
 	if (prev.modifier.effect - current.modifier.effect < constraints.effect.step) {
-		errors.push(`${prevLabel} effect must be greater than ${label} effect`);
+		issues.push({
+			message: `${prevLabel} effect must be greater than ${label} effect`,
+			fields: [
+				{ key: prev.key, field: 'effect' },
+				{ key: current.key, field: 'effect' },
+			],
+		});
 	}
 
-	return errors;
+	return issues;
 }
 
-function getValidationErrors(config: ModifierConfig, constraints: ModifierConstraints): string[] {
+function getValidationIssues(
+	config: ModifierConfig,
+	constraints: ModifierConstraints
+): ValidationIssue[] {
 	const activeModifiers = getActiveModifiersInOrder(config);
 
 	return activeModifiers.flatMap((current, i) => [
-		...getSingleModifierErrors(current, constraints),
-		...(i > 0 ? getOrderingErrors(activeModifiers[i - 1], current, constraints) : []),
+		...getSingleModifierIssues(current, constraints),
+		...(i > 0 ? getOrderingIssues(activeModifiers[i - 1], current, constraints) : []),
 	]);
+}
+
+function getValidationErrors(config: ModifierConfig, constraints: ModifierConstraints): string[] {
+	return getValidationIssues(config, constraints).map((issue) => issue.message);
+}
+
+export interface RowIssues {
+	messages: string[];
+	threshold: boolean;
+	effect: boolean;
+}
+
+export type SectionIssues = Partial<Record<ModifierKey, RowIssues>>;
+
+/**
+ * Validation problems grouped by the row they belong to. A message is shown under the last
+ * row it involves (for ordering errors, the row being compared to the one above it).
+ */
+function getRowIssues(config: ModifierConfig, constraints: ModifierConstraints): SectionIssues {
+	const rows: SectionIssues = {};
+	const rowFor = (key: ModifierKey) =>
+		(rows[key] ??= { messages: [], threshold: false, effect: false });
+
+	for (const issue of getValidationIssues(config, constraints)) {
+		rowFor(issue.fields[issue.fields.length - 1].key).messages.push(issue.message);
+		for (const { key, field } of issue.fields) {
+			rowFor(key)[field] = true;
+		}
+	}
+
+	return rows;
 }
 
 export function validatePlaytimeModifiers(config: ModifierConfig): boolean {
@@ -104,6 +163,10 @@ export function validatePlaytimeModifiers(config: ModifierConfig): boolean {
 
 export function getPlaytimeValidationErrors(config: ModifierConfig): string[] {
 	return getValidationErrors(config, PLAYTIME_CONSTRAINTS);
+}
+
+export function getPlaytimeRowIssues(config: ModifierConfig) {
+	return getRowIssues(config, PLAYTIME_CONSTRAINTS);
 }
 
 // Steam review_score scale (1-9):
@@ -122,4 +185,8 @@ export function validateReviewModifiers(config: ModifierConfig): boolean {
 
 export function getReviewValidationErrors(config: ModifierConfig): string[] {
 	return getValidationErrors(config, REVIEW_CONSTRAINTS);
+}
+
+export function getReviewRowIssues(config: ModifierConfig) {
+	return getRowIssues(config, REVIEW_CONSTRAINTS);
 }

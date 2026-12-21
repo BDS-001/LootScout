@@ -34,4 +34,4 @@ const messageRouter = new MessageRouter();
 messageRouter.setupEventListeners();
 
 const alarmManager = new AlarmManager();
-alarmManager.initialize();
+void alarmManager.initialize();

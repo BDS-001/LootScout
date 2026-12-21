@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { validatePlaytimeModifiers, validateReviewModifiers } from './modifierValidation';
+import {
+	validatePlaytimeModifiers,
+	validateReviewModifiers,
+	getPlaytimeValidationErrors,
+	getPlaytimeRowIssues,
+	getReviewRowIssues,
+} from './modifierValidation';
 import { DEFAULT_SETTINGS } from '../constants/defaultSettings';
 import { MAX_EFFECT_SHIFT } from '../constants/modifierConstraints';
 import { ModifierConfig } from '../shared/types';
@@ -250,5 +256,48 @@ describe('validateReviewModifiers', () => {
 			penalty: { effect: -1, threshold: 5, active: true },
 		});
 		expect(validateReviewModifiers(config)).toBe(false);
+	});
+});
+
+describe('row issues', () => {
+	it('reports nothing for the default configs', () => {
+		expect(getPlaytimeValidationErrors(DEFAULT_SETTINGS.modifiers.playtime)).toEqual([]);
+		expect(getPlaytimeRowIssues(DEFAULT_SETTINGS.modifiers.playtime)).toEqual({});
+		expect(getReviewRowIssues(DEFAULT_SETTINGS.modifiers.review)).toEqual({});
+	});
+
+	it('flags the effect field when a bonus has the wrong direction', () => {
+		const config = makeConfig({ bonus: { effect: -1, threshold: 30, active: true } });
+		expect(getPlaytimeValidationErrors(config)).toEqual(['Bonus effect must be positive']);
+		expect(getPlaytimeRowIssues(config)).toEqual({
+			bonus: { messages: ['Bonus effect must be positive'], threshold: false, effect: true },
+		});
+	});
+
+	it('flags only the threshold field when a threshold is out of range', () => {
+		const config = makeConfig({ bonus: { effect: 1, threshold: -1, active: true } });
+		const { bonus } = getPlaytimeRowIssues(config);
+		expect(bonus?.threshold).toBe(true);
+		expect(bonus?.effect).toBe(false);
+		expect(bonus?.messages).toHaveLength(1);
+	});
+
+	it('shows an ordering message under the later row but flags both rows', () => {
+		const config = makeConfig({
+			criticalBonus: { effect: 2, threshold: 30, active: true },
+			bonus: { effect: 1, threshold: 30, active: true },
+		});
+		const rows = getPlaytimeRowIssues(config);
+		expect(rows.bonus?.messages).toEqual([
+			'Critical Bonus threshold must be higher than Bonus threshold',
+		]);
+		expect(rows.criticalBonus?.messages).toEqual([]);
+		expect(rows.criticalBonus?.threshold).toBe(true);
+		expect(rows.bonus?.threshold).toBe(true);
+	});
+
+	it('ignores inactive modifiers', () => {
+		const config = makeConfig({ bonus: { effect: -1, threshold: 30, active: false } });
+		expect(getPlaytimeRowIssues(config)).toEqual({});
 	});
 });
