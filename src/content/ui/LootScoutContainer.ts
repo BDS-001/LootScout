@@ -85,8 +85,16 @@ function updateHeader(header: HTMLElement, countryCode?: string): void {
 		const regionSpan = dom.setText(dom.createElement('span', 'header-region'), regionInfo);
 
 		const gearIcon = dom.onClick(
-			dom.setText(dom.createElement('span', 'header-settings-icon'), '\u2699'),
-			() => browser.runtime.sendMessage({ action: 'openSettings' })
+			dom.setAttribute(
+				dom.setAttribute(
+					dom.setText(dom.createElement('button', 'header-settings-icon'), '\u2699'),
+					'type',
+					'button'
+				),
+				'aria-label',
+				'Open LootScout settings'
+			),
+			() => void browser.runtime.sendMessage({ action: 'openSettings' })
 		);
 
 		const regionGroup = dom.addChild(

@@ -1,27 +1,7 @@
 import { getRarityAnalysis, RarityAnalysis } from '../../lib/utils/getRarity';
 import { RARITY_CHART } from '../../lib/constants/rarityChart';
 import * as dom from '../utils/DomBuilder';
-
-function attachTooltipEvents(badge: HTMLElement, tooltip: HTMLElement) {
-	badge.addEventListener('mouseenter', () => {
-		if (!tooltip.parentElement) {
-			document.body.appendChild(tooltip);
-		}
-
-		const rect = badge.getBoundingClientRect();
-		const x = Math.min(rect.left, window.innerWidth - (tooltip.offsetWidth || 280) - 10);
-		const y = rect.top - tooltip.offsetHeight - 5;
-
-		tooltip.style.setProperty('--tooltip-x', `${x}px`);
-		tooltip.style.setProperty('--tooltip-y', `${y}px`);
-		tooltip.classList.add('show');
-	});
-
-	badge.addEventListener('mouseleave', () => {
-		tooltip.classList.remove('show');
-		tooltip.remove();
-	});
-}
+import { attachTooltip } from './Tooltip';
 
 function formatModifier(bonus: number): string {
 	return `${bonus >= 0 ? '+' : ''}${bonus} tier${Math.abs(bonus) === 1 ? '' : 's'}`;
@@ -112,10 +92,13 @@ export async function createRarityComponent(
 	const container = dom.createElement('div', 'deal_rarity deal_rarity_corner');
 
 	const badge = dom.setAttribute(
-		dom.setText(dom.createElement('span', `rarity-badge rarity-${rarity}`), analysis.name),
-		'data-tooltip',
-		'true'
-	);
+		dom.setText(
+			dom.createElement('button', `rarity-badge rarity-${rarity}`) as HTMLButtonElement,
+			analysis.name
+		),
+		'aria-label',
+		`${analysis.name}, show deal analysis`
+	) as HTMLButtonElement;
 
 	const tooltip = dom.addChild(
 		dom.createElement('div', 'rarity-tooltip'),
@@ -123,9 +106,8 @@ export async function createRarityComponent(
 		createTooltipContent(analysis, reviewSummary)
 	);
 
-	dom.addChild(container, badge);
-
-	attachTooltipEvents(badge, tooltip);
+	dom.addChild(container, badge, tooltip);
+	attachTooltip(badge, tooltip);
 
 	return container;
 }

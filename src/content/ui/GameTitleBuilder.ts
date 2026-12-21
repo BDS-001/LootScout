@@ -1,29 +1,13 @@
 import * as dom from '../utils/DomBuilder';
+import { attachTooltip } from './Tooltip';
 import { isRecentlyReleased, RECENT_RELEASE_THRESHOLD_DAYS } from '../utils/gameAge';
 
-function attachAsteriskTooltip(asterisk: HTMLElement, tooltip: HTMLElement): void {
-	asterisk.addEventListener('mouseenter', () => {
-		if (!tooltip.parentElement) {
-			document.body.appendChild(tooltip);
-		}
-
-		const rect = asterisk.getBoundingClientRect();
-		const x = Math.min(rect.left, window.innerWidth - (tooltip.offsetWidth || 280) - 10);
-		const y = rect.top - tooltip.offsetHeight - 5;
-
-		tooltip.style.setProperty('--tooltip-x', `${x}px`);
-		tooltip.style.setProperty('--tooltip-y', `${y}px`);
-		tooltip.classList.add('show');
-	});
-
-	asterisk.addEventListener('mouseleave', () => {
-		tooltip.classList.remove('show');
-		tooltip.remove();
-	});
-}
-
 function createPlaytimeAsterisk(includePlaytime: boolean): HTMLElement {
-	const asterisk = dom.setText(dom.createElement('span', 'playtime-asterisk'), '*');
+	const asterisk = dom.setAttribute(
+		dom.setText(dom.createElement('button', 'playtime-asterisk') as HTMLButtonElement, '*'),
+		'aria-label',
+		'Recently released, show playtime note'
+	) as HTMLButtonElement;
 
 	const tooltip = dom.createElement('div', 'rarity-tooltip');
 	const line1 = dom.setText(
@@ -41,8 +25,8 @@ function createPlaytimeAsterisk(includePlaytime: boolean): HTMLElement {
 		dom.addChild(tooltip, line3);
 	}
 
-	attachAsteriskTooltip(asterisk, tooltip);
-	return asterisk;
+	attachTooltip(asterisk, tooltip);
+	return dom.addChild(dom.createElement('span'), asterisk, tooltip);
 }
 
 export function createGameTitleSection(

@@ -26,12 +26,24 @@
 }
 
 .header-settings-icon {
+	background: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	line-height: 1;
 	cursor: pointer;
 	font-size: 16px;
 	color: var(--color-steam-gray);
 }
 
 .header-settings-icon:hover {
+	color: var(--color-steam-blue);
+}
+
+.header-settings-icon:focus-visible {
+	outline: 2px solid var(--color-steam-blue);
+	outline-offset: 2px;
 	color: var(--color-steam-blue);
 }
 

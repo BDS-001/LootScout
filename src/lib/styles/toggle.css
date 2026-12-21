@@ -6,6 +6,7 @@
 }
 
 .toggle-label {
+	position: relative;
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -16,8 +17,19 @@
 	user-select: none;
 }
 
+/* Visually hidden but still focusable and exposed to assistive tech (display: none is not) */
 .toggle-checkbox {
-	display: none;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.toggle-checkbox:focus-visible + .toggle-switch {
+	outline: 2px solid var(--fantasy-amber-bright);
+	outline-offset: 2px;
 }
 
 .toggle-switch {
