@@ -1,15 +1,9 @@
 import browser from 'webextension-polyfill';
-import {
-	getStorageItem,
-	setStorageItem,
-	removeStorageItem,
-	isRecord,
-	isString,
-	isBoolean,
-	TypeGuard,
-} from './StorageService';
+import { getStorageItem, setStorageItem, isRecord, TypeGuard } from './StorageService';
+import { ensureStorageMigrated } from '../migrations/StorageMigrations';
+import { STORAGE_KEYS } from '../constants/storageKeys';
 import { RegionCode, AppSettings, ModifierSettings } from '../shared/types';
-import regionMap, { DEFAULT_REGION } from '../constants/regionMap';
+import regionMap from '../constants/regionMap';
 import { DEFAULT_SETTINGS } from '../constants/defaultSettings';
 import {
 	parseSteamCountryCode,
@@ -17,12 +11,6 @@ import {
 	isValidRegion,
 } from '../parsers/LanguageParser';
 import { debug } from '../utils/debug';
-
-const REGION_MANUALLY_SET_KEY = 'region_manually_set';
-
-const SETTINGS_KEY = 'lootscout_settings';
-const LEGACY_API_KEY = 'apiKey';
-const LEGACY_MIGRATION_DONE_KEY = 'legacy_migration_done';
 
 const isStoredSettings: TypeGuard<Partial<AppSettings>> = (
 	value: unknown
@@ -46,31 +34,19 @@ const mergeModifiers = (stored?: ModifierSettings): ModifierSettings => ({
 });
 
 export const getSettings = async (): Promise<AppSettings> => {
-	const settings = await getStorageItem(SETTINGS_KEY, isStoredSettings);
-	const merged: AppSettings = {
+	await ensureStorageMigrated();
+	const settings = await getStorageItem(STORAGE_KEYS.settings, isStoredSettings);
+	return {
 		...DEFAULT_SETTINGS,
 		...settings,
 		modifiers: mergeModifiers(settings?.modifiers),
 	};
-
-	const migrationDone = await getStorageItem(LEGACY_MIGRATION_DONE_KEY, isBoolean);
-	if (!migrationDone && !merged.apiKey) {
-		const legacyKey = await getStorageItem(LEGACY_API_KEY, isString);
-		if (legacyKey) {
-			merged.apiKey = legacyKey;
-			await setStorageItem(SETTINGS_KEY, merged);
-			await removeStorageItem(LEGACY_API_KEY);
-		}
-		await setStorageItem(LEGACY_MIGRATION_DONE_KEY, true);
-	}
-
-	return merged;
 };
 
 export const updateSettings = async (newSettings: Partial<AppSettings>): Promise<void> => {
 	const currentSettings = await getSettings();
 	const updatedSettings = { ...currentSettings, ...newSettings };
-	await setStorageItem(SETTINGS_KEY, updatedSettings);
+	await setStorageItem(STORAGE_KEYS.settings, updatedSettings);
 };
 
 export const getApiKey = async (): Promise<string> => {
@@ -82,18 +58,9 @@ export const updateApiKey = async (apiKey: string): Promise<void> => {
 	await updateSettings({ apiKey });
 };
 
-// Region-specific functions with auto-detection
 export const getRegion = async (): Promise<RegionCode> => {
-	const settings = await getSettings();
-	const isManuallySet = await getStorageItem(REGION_MANUALLY_SET_KEY, isBoolean);
-
-	if (!isManuallySet && settings.region === DEFAULT_REGION) {
-		const detectedRegion = await detectRegion();
-		await updateSettings({ region: detectedRegion });
-		return detectedRegion;
-	}
-
-	return settings.region;
+	const { region } = await getSettings();
+	return region ?? (await detectRegion());
 };
 
 export const updateRegion = async (region: string): Promise<void> => {
@@ -102,7 +69,6 @@ export const updateRegion = async (region: string): Promise<void> => {
 	}
 
 	await updateSettings({ region });
-	await setStorageItem(REGION_MANUALLY_SET_KEY, true);
 };
 
 const detectRegion = async (): Promise<RegionCode> => {
@@ -112,10 +78,7 @@ const detectRegion = async (): Promise<RegionCode> => {
 			name: 'steamCountry',
 		});
 		const steamRegion = parseSteamCountryCode(cookie?.value);
-
-		if (steamRegion !== DEFAULT_REGION) {
-			return steamRegion;
-		}
+		if (steamRegion) return steamRegion;
 	} catch (error) {
 		debug.warn('Steam region detection failed:', error);
 	}

@@ -5,11 +5,9 @@ export function isValidRegion(region: string): region is RegionCode {
 	return region in regionMap;
 }
 
-export function parseSteamCountryCode(cookieValue: string | null | undefined): RegionCode {
-	if (!cookieValue) return DEFAULT_REGION;
-
-	const countryCode = cookieValue.split('%7C')[0].toLowerCase();
-	return isValidRegion(countryCode) ? countryCode : DEFAULT_REGION;
+export function parseSteamCountryCode(cookieValue: string | null | undefined): RegionCode | null {
+	const countryCode = cookieValue?.split('%7C')[0].toLowerCase() ?? '';
+	return isValidRegion(countryCode) ? countryCode : null;
 }
 
 export function getBrowserLanguageRegion(): RegionCode {

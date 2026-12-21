@@ -8,6 +8,8 @@ export const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 export const isString = (value: unknown): value is string => typeof value === 'string';
 
+export const isNumber = (value: unknown): value is number => typeof value === 'number';
+
 export const isBoolean = (value: unknown): value is boolean => typeof value === 'boolean';
 
 export const getStorageItem = async <T>(key: string, guard: TypeGuard<T>): Promise<T | null> => {

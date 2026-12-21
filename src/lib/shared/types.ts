@@ -113,7 +113,7 @@ export interface ModifierSettings {
 }
 
 export interface AppSettings {
-	region: RegionCode;
+	region?: RegionCode;
 	apiKey: string;
 	modifiers: ModifierSettings;
 }

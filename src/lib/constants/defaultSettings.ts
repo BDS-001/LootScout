@@ -1,8 +1,6 @@
 import { AppSettings } from '../shared/types';
-import { DEFAULT_REGION } from './regionMap';
 
 export const DEFAULT_SETTINGS: AppSettings = {
-	region: DEFAULT_REGION,
 	apiKey: '',
 	modifiers: {
 		playtime: {
