@@ -14,22 +14,22 @@
 
 .popup-actions {
 	position: absolute;
-	top: 8px;
-	right: 8px;
+	top: 6px;
+	right: 6px;
 	display: flex;
-	gap: 6px;
+	gap: 4px;
 }
 
 .popup-button {
 	display: inline-block;
 	min-height: 24px;
-	padding: 4px 8px;
+	padding: 3px 7px;
 	background: var(--bg-primary);
 	border: 1px solid var(--border-accent);
 	border-radius: var(--border-radius);
 	color: var(--link-color);
 	font-family: inherit;
-	font-size: 0.6875rem;
+	font-size: 0.625rem;
 	font-weight: 600;
 	text-decoration: none;
 	cursor: pointer;
@@ -45,20 +45,20 @@
 
 .header {
 	background: var(--bg-elevated);
-	padding: 12px;
+	padding: 10px 10px 8px;
 	border-bottom: 1px solid var(--border-accent);
 }
 
 .title-section {
 	display: flex;
-	gap: 10px;
+	gap: 8px;
 	align-items: center;
 	justify-content: center;
 }
 
 .popup-icon {
-	width: 48px;
-	height: 48px;
+	width: 36px;
+	height: 36px;
 	flex-shrink: 0;
 	border-radius: 99px;
 	border: 2px solid var(--text-accent);
@@ -66,19 +66,21 @@
 }
 
 .popup-title {
-	font-size: 1rem;
+	font-size: 0.9375rem;
 	font-weight: 700;
-	margin-bottom: 3px;
+	line-height: 1.3;
+	margin-bottom: 1px;
 	color: var(--text-accent-bright);
 }
 
 .popup-description {
-	font-size: 0.75rem;
+	font-size: 0.6875rem;
 	color: var(--text-secondary);
-	line-height: 1.3;
+	line-height: 1.25;
 }
 
 .home {
+	width: 100%;
 	margin: auto;
 	display: flex;
 	flex-direction: column;
@@ -105,22 +107,50 @@
 	color: var(--text-secondary);
 }
 
-.home-sites {
+.site-grid {
 	list-style: none;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
 	gap: 6px;
+	width: 100%;
+}
+
+.site-tile {
+	display: flex;
+	flex-direction: column;
+	padding: 8px 10px;
+	background: var(--bg-elevated);
+	border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+	border-radius: var(--border-radius);
+	text-align: left;
+	text-decoration: none;
+	transition: var(--transition);
+}
+
+.site-tile:hover {
+	background: var(--fantasy-slate);
+	border-color: currentColor;
+}
+
+.site-name {
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+.site-domain {
+	font-size: 0.6875rem;
+	color: var(--text-muted);
 }
 
 .popup-main {
 	flex: 1;
 	min-height: 0;
 	overflow-y: auto;
-	padding: var(--spacing);
+	padding: 10px;
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 6px;
+	line-height: 1.35;
 }
 
 .permission-warning {
@@ -130,7 +160,7 @@
 	color: var(--text-primary);
 	font-size: 0.75rem;
 	line-height: 1.4;
-	padding: 10px 12px;
+	padding: 8px 10px;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -156,13 +186,13 @@
 .primary-button {
 	display: block;
 	width: 100%;
-	padding: 10px 12px;
+	padding: 6px 10px;
 	border: 1px solid var(--fantasy-amber);
 	border-radius: var(--border-radius);
 	background: var(--fantasy-amber);
 	color: var(--bg-primary);
 	font-family: inherit;
-	font-size: 0.8125rem;
+	font-size: 0.75rem;
 	font-weight: 600;
 	text-align: center;
 	text-decoration: none;
@@ -185,7 +215,7 @@
 .setting-item {
 	background: var(--bg-elevated);
 	border-radius: var(--border-radius);
-	padding: 12px;
+	padding: 10px;
 	border: 1px solid var(--border-subtle);
 	transition: var(--transition);
 }
@@ -197,9 +227,9 @@
 
 .setting-label {
 	display: block;
-	font-size: 0.875rem;
+	font-size: 0.8125rem;
 	font-weight: 600;
-	margin-bottom: 4px;
+	margin-bottom: 2px;
 	color: var(--text-accent-soft);
 }
 
@@ -212,7 +242,7 @@
 
 .footer {
 	background: var(--bg-primary);
-	padding: 1rem;
+	padding: 6px 12px;
 	border-top: 1px solid var(--border-subtle);
 }
 
@@ -224,7 +254,7 @@
 
 .footer-link,
 .footer-version {
-	font-size: 0.75rem;
+	font-size: 0.6875rem;
 	line-height: 1.4;
 }
 

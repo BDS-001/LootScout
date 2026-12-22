@@ -1,7 +1,8 @@
 import type { Tabs } from 'webextension-polyfill';
+import { STEAM_SITE } from '../../constants/supportedSites';
 import { ActiveGame } from '../types';
 
-export const STEAM_STORE_HOST = 'store.steampowered.com';
+export const STEAM_STORE_HOST = new URL(STEAM_SITE.url).hostname;
 const APP_PATH_PATTERN = /^\/app\/(?<appId>\d+)(?:\/(?<appName>[\w-]+))?/;
 
 function formatAppName(appName: string): string {

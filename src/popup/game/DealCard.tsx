@@ -27,12 +27,14 @@ export default function DealCard({
 }: Readonly<DealCardProps>) {
 	return (
 		<GameCard label={label} badge={<RarityBadge analysis={rarity} reviewSummary={reviewSummary} />}>
-			<p className="deal-price">
-				{formatPrice(price, currency)} <span className="deal-discount">({discount}% off)</span>
-			</p>
-			{costPerHour ? (
-				<p className="deal-meta">{formatPrice(costPerHour, currency)} per hour</p>
-			) : null}
+			<div className="deal-price-row">
+				<p className="deal-price">
+					{formatPrice(price, currency)} <span className="deal-discount">({discount}% off)</span>
+				</p>
+				{costPerHour ? (
+					<p className="deal-meta">{formatPrice(costPerHour, currency)} per hour</p>
+				) : null}
+			</div>
 			{children}
 		</GameCard>
 	);

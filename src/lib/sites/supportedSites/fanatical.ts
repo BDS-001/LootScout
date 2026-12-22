@@ -2,7 +2,7 @@ import browser, { type Tabs } from 'webextension-polyfill';
 import { FANATICAL_SITE } from '../../constants/supportedSites';
 import { ActiveGame } from '../types';
 
-export const FANATICAL_HOST = 'www.fanatical.com';
+export const FANATICAL_HOST = new URL(FANATICAL_SITE.url).hostname;
 const GAME_PATH_PATTERN = /^\/[a-z-]+\/game\/(?<slug>[\w-]+)/;
 
 interface FanaticalProduct {

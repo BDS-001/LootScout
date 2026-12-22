@@ -27,25 +27,23 @@ function SavingsNote({
 	analysis,
 	currency,
 }: Readonly<ComparisonProps>) {
-	if (storePrice === dealPrice) return <p className="deal-note">Equal to {storeName}</p>;
-	if (analysis.savings < 0) return <p className="deal-note">Worse than {storeName}</p>;
+	if (storePrice === dealPrice) return <span className="deal-note">Equal to {storeName}</span>;
+	if (analysis.savings < 0) return <span className="deal-note">Worse than {storeName}</span>;
 
 	return (
-		<p className="deal-savings">
+		<span>
 			Save extra{' '}
 			<span className="positive">{formatPrice(Math.abs(analysis.savings), currency)}</span>
-		</p>
+		</span>
 	);
 }
 
 function StoreComparison(props: Readonly<ComparisonProps>) {
 	return (
-		<>
-			<p className="deal-vs-store">
-				<span className="positive">{props.analysis.discount}%</span> off {props.storeName}
-			</p>
+		<p className="deal-comparison">
+			<span className="positive">{props.analysis.discount}%</span> off {props.storeName} ·{' '}
 			<SavingsNote {...props} />
-		</>
+		</p>
 	);
 }
 
