@@ -6,18 +6,16 @@ import { createStandardFooter, createSimpleFooter } from './ContentHelpers';
 import { isRecentlyReleased } from '../../lib/utils/gameAge';
 import { getResourceLinks } from '../../lib/utils/resourceLinks';
 import { getErrorDetails, getUserFriendlyError } from '../../lib/utils/errorMessages';
-import { STEAM_PERMISSION_INSTRUCTIONS } from '../../lib/constants/messages';
 import { getSafeGgDealsUrl } from '../../lib/validators/ggDealsUrl';
 
 function createMissingPermissionContent(gameTitle?: string, appId?: string): HTMLElement {
 	const section = addChild(
 		dom.div('deal_section'),
 		setText(dom.div('deal_header'), 'Permission Required'),
-		setText(dom.div('deal_status'), 'LootScout needs access to Steam to load game data.'),
-		setText(dom.div('error_message'), STEAM_PERMISSION_INSTRUCTIONS),
+		setText(dom.div('deal_status'), 'LootScout needs permission to access Steam to find deals.'),
 		setText(
-			dom.div('error_details'),
-			'Open the LootScout toolbar icon, choose Grant Steam Permission, then reload this page.'
+			dom.div('error_message'),
+			"Open LootScout from your browser's toolbar or extensions menu, choose Grant Steam Permission, then reload this page."
 		)
 	);
 

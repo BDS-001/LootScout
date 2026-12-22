@@ -4,7 +4,7 @@ import { ApiError, ProcessedGameData, isGameDataResponse } from '../../lib/share
 import { GameDealsData, resolveStore, summarizeDeals } from '../../lib/transformers/DealSummary';
 import { getSettings } from '../../lib/services/SettingsService';
 import { debug } from '../../lib/utils/debug';
-import { ActiveGame } from '../../lib/sites/types';
+import { ActiveGame, StoreListing } from '../../lib/sites/types';
 
 export type GameState =
 	| { status: 'loading' }
@@ -16,9 +16,10 @@ export type GameState =
 			includePlaytime: boolean;
 	  };
 
-async function loadGame({ appId, store: listing }: ActiveGame): Promise<GameState> {
-	const response: unknown = await browser.runtime.sendMessage({ action: 'getAppData', appId });
-
+export async function toGameState(
+	response: unknown,
+	listing: StoreListing | undefined
+): Promise<GameState> {
 	if (!isGameDataResponse(response)) return { status: 'error' };
 	if (!response.success) return { status: 'error', error: response.data };
 
@@ -32,6 +33,11 @@ async function loadGame({ appId, store: listing }: ActiveGame): Promise<GameStat
 		deals,
 		includePlaytime: settings.modifiers.playtime.active,
 	};
+}
+
+async function loadGame({ appId, store }: ActiveGame): Promise<GameState> {
+	const response: unknown = await browser.runtime.sendMessage({ action: 'getAppData', appId });
+	return toGameState(response, store);
 }
 
 export function useGameData(activeGame: ActiveGame): { state: GameState; retry: () => void } {

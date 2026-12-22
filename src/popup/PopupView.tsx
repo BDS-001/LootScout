@@ -10,7 +10,7 @@ import GameView from './game/GameView';
 import DetectionError from './game/DetectionError';
 import HomeView from './HomeView';
 
-function LoadingStatus() {
+export function LoadingStatus() {
 	return <p className="popup-status">Loading...</p>;
 }
 

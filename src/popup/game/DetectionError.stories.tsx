@@ -3,8 +3,7 @@ import {
 	DEFAULT_DETECTION_ERROR_MESSAGE,
 	GameDetectionError,
 } from '../../lib/sites/GameDetectionError';
-import PopupLayout from '../PopupLayout';
-import PopupNav from '../PopupNav';
+import PopupFrame from '../../storybook/PopupFrame';
 import DetectionError from './DetectionError';
 
 const meta = {
@@ -12,12 +11,9 @@ const meta = {
 	component: DetectionError,
 	decorators: [
 		(Story) => (
-			<PopupLayout
-				showHeader
-				nav={<PopupNav pages={['home', 'game', 'settings']} current="game" onSelect={() => {}} />}
-			>
+			<PopupFrame page="game">
 				<Story />
-			</PopupLayout>
+			</PopupFrame>
 		),
 	],
 } satisfies Meta<typeof DetectionError>;

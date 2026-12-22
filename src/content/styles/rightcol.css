@@ -107,8 +107,13 @@
 		margin-bottom: 6px;
 	}
 
+	.error_message,
+	.error_details {
+		margin-top: var(--spacing-lg);
+	}
+
 	.deal_button {
-		text-align: left;
+		text-align: right;
 		margin-top: var(--spacing-base);
 	}
 

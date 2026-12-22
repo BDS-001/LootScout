@@ -4,7 +4,7 @@ import { STEAM_ORIGINS } from '../../lib/constants/steamOrigins';
 import { STEAM_PERMISSION_INSTRUCTIONS } from '../../lib/constants/messages';
 import { debug } from '../../lib/utils/debug';
 
-const FALLBACK_PERMISSION_ERROR =
+export const FALLBACK_PERMISSION_ERROR =
 	'Could not confirm Steam permissions. Grant access from the extension menu to enable enhancements.';
 
 export interface SteamPermission {

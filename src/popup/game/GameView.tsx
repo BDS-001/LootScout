@@ -2,7 +2,7 @@ import './game-view.css';
 import { ApiError, ProcessedGameData } from '../../lib/shared/types';
 import { getErrorDetails, getUserFriendlyError } from '../../lib/utils/errorMessages';
 import { GameDealsData } from '../../lib/transformers/DealSummary';
-import { useGameData } from '../hooks/useGameData';
+import { GameState, useGameData } from '../hooks/useGameData';
 import { ActiveGame } from '../../lib/sites/types';
 import GameDeals from './GameDeals';
 import { Attribution, GameCard, GameTitle, ResourcesCard } from './GameSections';
@@ -73,9 +73,13 @@ function GameContent({ game, deals, includePlaytime, onRetry }: Readonly<GameCon
 	);
 }
 
-export default function GameView({ activeGame }: Readonly<{ activeGame: ActiveGame }>) {
-	const { state, retry } = useGameData(activeGame);
+interface GameStateViewProps {
+	activeGame: ActiveGame;
+	state: GameState;
+	onRetry: () => void;
+}
 
+export function GameStateView({ activeGame, state, onRetry }: Readonly<GameStateViewProps>) {
 	switch (state.status) {
 		case 'loading':
 			return (
@@ -89,7 +93,7 @@ export default function GameView({ activeGame }: Readonly<{ activeGame: ActiveGa
 					appId={activeGame.appId}
 					appName={activeGame.appName}
 					error={state.error}
-					onRetry={retry}
+					onRetry={onRetry}
 				/>
 			);
 		case 'success':
@@ -98,8 +102,13 @@ export default function GameView({ activeGame }: Readonly<{ activeGame: ActiveGa
 					game={state.game}
 					deals={state.deals}
 					includePlaytime={state.includePlaytime}
-					onRetry={retry}
+					onRetry={onRetry}
 				/>
 			);
 	}
+}
+
+export default function GameView({ activeGame }: Readonly<{ activeGame: ActiveGame }>) {
+	const { state, retry } = useGameData(activeGame);
+	return <GameStateView activeGame={activeGame} state={state} onRetry={retry} />;
 }
