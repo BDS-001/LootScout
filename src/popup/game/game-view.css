@@ -20,7 +20,6 @@
 .game-card {
 	background: var(--bg-elevated);
 	border: 1px solid var(--border-subtle);
-	border-radius: var(--border-radius);
 	padding: 8px 10px;
 }
 

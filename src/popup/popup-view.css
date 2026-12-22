@@ -59,7 +59,7 @@
 	height: 36px;
 	flex-shrink: 0;
 	border-radius: 99px;
-	border: 2px solid var(--text-accent);
+	border: 1px solid var(--text-accent-soft);
 	background-color: var(--fantasy-slate);
 }
 
@@ -119,7 +119,6 @@
 	padding: 8px 10px;
 	background: var(--bg-elevated);
 	border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
-	border-radius: var(--border-radius);
 	text-align: left;
 	text-decoration: none;
 	transition: var(--transition);
@@ -153,7 +152,6 @@
 .permission-warning {
 	background: var(--bg-elevated);
 	border: 1px solid var(--fantasy-amber);
-	border-radius: var(--border-radius);
 	color: var(--text-primary);
 	font-size: 0.75rem;
 	line-height: 1.4;
@@ -211,7 +209,6 @@
 
 .setting-item {
 	background: var(--bg-elevated);
-	border-radius: var(--border-radius);
 	padding: 10px;
 	border: 1px solid var(--border-subtle);
 	transition: var(--transition);
