@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
 import browser from 'webextension-polyfill';
 import { EXTENSION_PAGES } from '../lib/constants/extensionPages';
-import { STEAM_SITE } from '../lib/constants/supportedSites';
 import ExternalLink from '../lib/components/ExternalLink';
 
 const VERSION = browser.runtime.getManifest().version;
@@ -9,7 +8,7 @@ const GITHUB_URL = 'https://github.com/BDS-001/LootScout';
 
 interface PopupLayoutProps {
 	showHeader: boolean;
-	actions?: ReactNode;
+	nav?: ReactNode;
 	children: ReactNode;
 }
 
@@ -17,15 +16,10 @@ function openExtensionPage(page: string) {
 	void browser.tabs.create({ url: browser.runtime.getURL(page) });
 }
 
-export default function PopupLayout({ showHeader, actions, children }: Readonly<PopupLayoutProps>) {
+export default function PopupLayout({ showHeader, nav, children }: Readonly<PopupLayoutProps>) {
 	return (
 		<div className="popup-container">
-			<div className="popup-actions">
-				{actions}
-				<ExternalLink href={STEAM_SITE.url} className="popup-button">
-					Steam
-				</ExternalLink>
-			</div>
+			{nav}
 
 			{showHeader && (
 				<header className="header">

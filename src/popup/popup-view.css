@@ -2,7 +2,6 @@
 @import '../lib/styles/toggle.css';
 
 .popup-container {
-	position: relative;
 	width: 100%;
 	height: 100%;
 	background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
@@ -12,40 +11,39 @@
 	flex-direction: column;
 }
 
-.popup-actions {
-	position: absolute;
-	top: 6px;
-	right: 6px;
+.popup-nav {
 	display: flex;
-	gap: 4px;
+	background: var(--bg-primary);
+	border-bottom: 1px solid var(--border-subtle);
 }
 
-.popup-button {
-	display: inline-block;
-	min-height: 24px;
-	padding: 3px 7px;
-	background: var(--bg-primary);
-	border: 1px solid var(--border-accent);
-	border-radius: var(--border-radius);
-	color: var(--link-color);
+.nav-tab {
+	flex: 1;
+	min-height: 28px;
+	padding: 4px 6px;
+	border: none;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--text-muted);
 	font-family: inherit;
-	font-size: 0.625rem;
+	font-size: 0.6875rem;
 	font-weight: 600;
-	text-decoration: none;
 	cursor: pointer;
 	transition: var(--transition);
 }
 
-.popup-button:hover,
-.popup-button[aria-pressed='true'] {
-	background: var(--fantasy-slate);
-	color: var(--link-hover);
-	border-color: var(--link-hover);
+.nav-tab:hover {
+	color: var(--text-primary);
+}
+
+.nav-tab[aria-current='page'] {
+	color: var(--text-accent-bright);
+	border-bottom-color: var(--fantasy-amber);
 }
 
 .header {
 	background: var(--bg-elevated);
-	padding: 10px 10px 8px;
+	padding: 8px 10px;
 	border-bottom: 1px solid var(--border-accent);
 }
 
@@ -128,7 +126,6 @@
 }
 
 .site-tile:hover {
-	background: var(--fantasy-slate);
 	border-color: currentColor;
 }
 
@@ -242,7 +239,7 @@
 
 .footer {
 	background: var(--bg-primary);
-	padding: 6px 12px;
+	padding: 6px 20px;
 	border-top: 1px solid var(--border-subtle);
 }
 

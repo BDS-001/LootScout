@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useSteamPermission } from './hooks/useSteamPermission';
 import { useActiveGame } from './hooks/useActiveGame';
 import PopupLayout from './PopupLayout';
+import PopupNav, { PopupPage } from './PopupNav';
 import PermissionPrompt from './settings/PermissionPrompt';
 import QuickSettings from './settings/QuickSettings';
 import GameView from './game/GameView';
@@ -14,14 +15,23 @@ function LoadingStatus() {
 
 function GrantedPopup() {
 	const activeGame = useActiveGame();
-	const [showQuickSettings, setShowQuickSettings] = useState(false);
+	const [selectedPage, setSelectedPage] = useState<PopupPage | null>(null);
+
+	if (activeGame === undefined) {
+		return (
+			<PopupLayout showHeader={false}>
+				<LoadingStatus />
+			</PopupLayout>
+		);
+	}
+
+	const pages: PopupPage[] = activeGame ? ['home', 'game', 'settings'] : ['home', 'settings'];
+	const page = selectedPage ?? (activeGame ? 'game' : 'home');
 
 	let content: JSX.Element;
-	if (activeGame === undefined) {
-		content = <LoadingStatus />;
-	} else if (showQuickSettings) {
+	if (page === 'settings') {
 		content = <QuickSettings />;
-	} else if (activeGame) {
+	} else if (page === 'game' && activeGame) {
 		content = <GameView activeGame={activeGame} />;
 	} else {
 		content = <HomeView />;
@@ -29,17 +39,8 @@ function GrantedPopup() {
 
 	return (
 		<PopupLayout
-			showHeader={showQuickSettings || Boolean(activeGame)}
-			actions={
-				<button
-					type="button"
-					className="popup-button"
-					aria-pressed={showQuickSettings}
-					onClick={() => setShowQuickSettings((open) => !open)}
-				>
-					Quick Settings
-				</button>
-			}
+			showHeader={page !== 'home'}
+			nav={<PopupNav pages={pages} current={page} onSelect={setSelectedPage} />}
 		>
 			{content}
 		</PopupLayout>
