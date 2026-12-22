@@ -18,4 +18,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
 			criticalPenalty: { effect: -2, threshold: 1, active: true },
 		},
 	},
+	showDealsOnPage: {
+		steam: true,
+	},
 };

@@ -1,3 +1,4 @@
+import type { InPageSiteKey } from '../constants/supportedSites';
 import { isObject } from '../utils/typeGuards';
 
 // API Error Structure
@@ -123,4 +124,5 @@ export interface AppSettings {
 	region?: RegionCode;
 	apiKey: string;
 	modifiers: ModifierSettings;
+	showDealsOnPage: Record<InPageSiteKey, boolean>;
 }

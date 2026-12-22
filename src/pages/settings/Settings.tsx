@@ -2,6 +2,7 @@ import './Settings.css';
 import CountrySelect from '../../lib/components/CountrySelect';
 import ApiKeyInput from '../../lib/components/ApiKeyInput';
 import ModifierSettings from '../../lib/components/ModifierSettings';
+import InPageDealSettings from '../../lib/components/InPageDealSettings';
 
 export default function Settings() {
 	return (
@@ -17,6 +18,15 @@ export default function Settings() {
 
 			<div className="settings-section">
 				<ApiKeyInput />
+			</div>
+
+			<div className="settings-section">
+				<h2 className="settings-section-title">Deals on Store Pages</h2>
+				<p className="settings-section-description">
+					Show the LootScout deal panel directly on store pages. Changes apply the next time a page
+					loads.
+				</p>
+				<InPageDealSettings />
 			</div>
 
 			<div className="settings-section">

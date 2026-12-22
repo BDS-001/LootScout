@@ -40,6 +40,7 @@ export const getSettings = async (): Promise<AppSettings> => {
 		...DEFAULT_SETTINGS,
 		...settings,
 		modifiers: mergeModifiers(settings?.modifiers),
+		showDealsOnPage: { ...DEFAULT_SETTINGS.showDealsOnPage, ...settings?.showDealsOnPage },
 	};
 };
 

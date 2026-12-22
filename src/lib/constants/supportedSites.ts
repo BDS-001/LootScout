@@ -34,3 +34,11 @@ export const SUPPORTED_SITES: readonly SupportedSite[] = [
 	GREEN_MAN_GAMING_SITE,
 	HUMBLE_BUNDLE_SITE,
 ];
+
+export const IN_PAGE_SITE_KEYS = ['steam'] as const;
+
+export type InPageSiteKey = (typeof IN_PAGE_SITE_KEYS)[number];
+
+export const IN_PAGE_SITES: Record<InPageSiteKey, SupportedSite> = {
+	steam: STEAM_SITE,
+};
