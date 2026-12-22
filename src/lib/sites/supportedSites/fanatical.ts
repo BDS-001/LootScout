@@ -68,6 +68,7 @@ export async function detectFanaticalGame(tab: Tabs.Tab): Promise<ActiveGame | n
 	if (product.steam.type !== 'app') throw GameDetectionError.unsupportedSteamType();
 
 	return {
+		site: FANATICAL_SITE,
 		appId: String(product.steam.id),
 		appName: product.name,
 		store: {

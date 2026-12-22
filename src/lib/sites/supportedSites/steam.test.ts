@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest';
+import { STEAM_SITE } from '../../constants/supportedSites';
 import { parseSteamAppUrl } from './steam';
 
 describe('parseSteamAppUrl', () => {
 	it('reads the app id and name from a store page url', () => {
 		expect(
 			parseSteamAppUrl('https://store.steampowered.com/app/1145360/Hades_II/?snr=1_7_15')
-		).toEqual({ appId: '1145360', appName: 'Hades II' });
+		).toEqual({ site: STEAM_SITE, appId: '1145360', appName: 'Hades II' });
 	});
 
 	it('reads the app id when the name segment is missing', () => {
 		expect(parseSteamAppUrl('https://store.steampowered.com/app/1145360/')).toEqual({
+			site: STEAM_SITE,
 			appId: '1145360',
 			appName: null,
 		});

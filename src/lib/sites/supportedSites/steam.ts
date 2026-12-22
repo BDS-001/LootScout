@@ -19,6 +19,7 @@ export function parseSteamAppUrl(url: string | undefined): ActiveGame | null {
 	if (!groups?.appId) return null;
 
 	return {
+		site: STEAM_SITE,
 		appId: groups.appId,
 		appName: groups.appName ? formatAppName(groups.appName) : null,
 	};

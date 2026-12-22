@@ -151,5 +151,5 @@ export async function detectHumbleBundleGame(tab: Tabs.Tab): Promise<ActiveGame 
 	}
 
 	const product = parseHumblePage(mainFrame.result);
-	return product ? matchSteamApp(product) : null;
+	return product ? matchSteamApp(HUMBLE_BUNDLE_SITE, product) : null;
 }

@@ -28,7 +28,7 @@ export default function PopupLayout({ showHeader, nav, children }: Readonly<Popu
 						<div>
 							<h1 className="popup-title">LootScout</h1>
 							<p className="popup-description">
-								Compares Steam prices with current & historical best deals - rated with 9 rarity
+								Compares store prices with current & historical best deals - rated with 9 rarity
 								levels
 							</p>
 						</div>

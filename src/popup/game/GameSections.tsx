@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { ProcessedGameData } from '../../lib/shared/types';
 import { isRecentlyReleased, RECENT_RELEASE_THRESHOLD_DAYS } from '../../lib/utils/gameAge';
-import { getResourceLinks } from '../../lib/utils/resourceLinks';
+import { getResourceLinks, getSteamAppUrl } from '../../lib/utils/resourceLinks';
 import ExternalLink from '../../lib/components/ExternalLink';
 import TooltipButton from '../../lib/components/TooltipButton';
 
@@ -63,6 +63,14 @@ export function GameTitle({
 				</p>
 			)}
 		</div>
+	);
+}
+
+export function SteamPageButton({ appId }: Readonly<{ appId: string }>) {
+	return (
+		<ExternalLink href={getSteamAppUrl(appId)} className="secondary-button">
+			View Steam Page
+		</ExternalLink>
 	);
 }
 

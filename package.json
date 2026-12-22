@@ -1,6 +1,6 @@
 {
 	"name": "loot-scout",
-	"description": "Steam game deal finder with real-time price comparisons and rarity-based deal ratings",
+	"description": "Steam game deal finder for Steam and official key stores, with price comparisons and rarity-based deal ratings",
 	"private": true,
 	"version": "2.0.0",
 	"type": "module",

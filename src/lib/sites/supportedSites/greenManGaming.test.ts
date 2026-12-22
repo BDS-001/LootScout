@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('webextension-polyfill', () => ({ default: {} }));
 
+import { GREEN_MAN_GAMING_SITE } from '../../constants/supportedSites';
 import { GameDetectionError } from '../GameDetectionError';
 import { isGmgGamePage, parseGmgPageScript } from './greenManGaming';
 
@@ -70,6 +71,7 @@ describe('isGmgGamePage', () => {
 describe('parseGmgPageScript', () => {
 	it('reads the visible edition with prices in cents', () => {
 		expect(parseGmgPageScript(pageScript([OTHER_EDITION, SPECIAL_EDITION]))).toEqual({
+			site: GREEN_MAN_GAMING_SITE,
 			appId: '489830',
 			appName: 'The Elder Scrolls V: Skyrim Special Edition',
 			store: {

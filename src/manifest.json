@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "LootScout",
-	"description": "Enhanced Steam game browsing with pricing data, rarity information, and game details from multiple sources",
+	"description": "Find better deals on Steam games across Steam and other official key stores, with price history and rarity-based deal ratings",
 	"short_name": "LootScout",
 	"author": "BDS-001",
 	"homepage_url": "https://github.com/BDS-001/LootScout",

@@ -214,6 +214,47 @@ html {
 	color: var(--text-secondary);
 }
 
+.stores {
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+}
+
+.store-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	height: 100%;
+	padding: 16px 20px;
+	background: var(--bg-elevated);
+	border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+	border-radius: var(--border-radius);
+	text-decoration: none;
+	transition: var(--transition);
+}
+
+.store-tile:hover {
+	border-color: currentColor;
+}
+
+.store-name {
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.store-domain {
+	font-size: 0.8125rem;
+	color: var(--text-muted);
+}
+
+.stores-note {
+	margin-top: 24px;
+	text-align: center;
+	font-size: 0.875rem;
+	color: var(--text-secondary);
+}
+
 /* Split layout: sticky intro beside content */
 .split {
 	display: grid;

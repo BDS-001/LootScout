@@ -7,6 +7,7 @@
 		<link rel="stylesheet" href="../../lib/styles/rarities.css" />
 		<link rel="stylesheet" href="../styles/about.css" />
 		<title>About LootScout</title>
+		<script type="module" src="../about/aboutEntry.ts"></script>
 	</head>
 	<body id="top">
 		<header class="nav">
@@ -17,6 +18,7 @@
 				</a>
 				<nav class="nav-links">
 					<a href="#features">Features</a>
+					<a href="#stores">Stores</a>
 					<a href="#rarity">Rarity</a>
 					<a href="#modifiers">Modifiers</a>
 					<a href="#faq">FAQ</a>
@@ -28,10 +30,11 @@
 			<div class="hero">
 				<img src="/icon/lootscout64.png" alt="" class="hero-logo" />
 				<h1 class="hero-title">LootScout</h1>
-				<p class="hero-subtitle">Steam Deal Finder &amp; Price Comparison Extension</p>
+				<p class="hero-subtitle">Steam Game Deal Finder &amp; Price Comparison Extension</p>
 				<p class="hero-description">
-					Discover the best Steam deals with our intelligent price tracking and 9-tier rarity
-					system. Never miss another great game deal again.
+					Compare prices for Steam games on Steam and official key stores with the best current
+					deals and historical lows, rated with a 9-tier rarity system. Never miss another great
+					game deal again.
 				</p>
 				<div class="rarity-bar" aria-hidden="true">
 					<span class="rarity-broken"></span>
@@ -54,8 +57,8 @@
 							<span class="feature-num">01</span>
 							<h3>Real-time Price Tracking</h3>
 							<p>
-								Compare Steam prices with historical data and current deals across multiple
-								platforms
+								Compare the price on Steam or a supported key store with current deals and
+								historical data across official stores
 							</p>
 						</div>
 						<div class="feature">
@@ -77,7 +80,18 @@
 				</div>
 			</section>
 
-			<section class="section alt" id="rarity">
+			<section class="section alt" id="stores">
+				<div class="container">
+					<h2 class="centered">Supported Stores</h2>
+					<ul class="stores" id="supported-stores"></ul>
+					<p class="stores-note">
+						Open LootScout from your browser's toolbar on a game page at any of these stores. Only
+						games sold as Steam keys can be compared.
+					</p>
+				</div>
+			</section>
+
+			<section class="section" id="rarity">
 				<div class="container split">
 					<div class="split-intro">
 						<h2>Deal Rarity System</h2>
@@ -136,7 +150,7 @@
 				</div>
 			</section>
 
-			<section class="section" id="modifiers">
+			<section class="section alt" id="modifiers">
 				<div class="container split reverse">
 					<div class="split-intro">
 						<h2>Rarity Modifiers</h2>
@@ -186,10 +200,19 @@
 				</div>
 			</section>
 
-			<section class="section alt" id="faq">
+			<section class="section" id="faq">
 				<div class="container narrow">
 					<h2 class="centered">Frequently Asked Questions</h2>
 					<div class="faq">
+						<details class="faq-item">
+							<summary>Which stores does LootScout work on?</summary>
+							<p>
+								Steam, Fanatical, Green Man Gaming, Humble Bundle and GamersGate. Open LootScout
+								from your browser's toolbar on a game page to compare that store's price with the
+								best deals. On Steam, the deal panel also appears on the page itself. Only games
+								sold as Steam keys can be compared.
+							</p>
+						</details>
 						<details class="faq-item">
 							<summary>Why do you ask for an API key?</summary>
 							<p>
@@ -217,9 +240,10 @@
 						<details class="faq-item">
 							<summary>What data does LootScout collect?</summary>
 							<p>
-								The only data sent out is the Steam game ID to retrieve pricing information. No
-								personal information is collected or transmitted to external servers. All processing
-								and analysis happens locally in your browser.
+								The only data sent out is the Steam game ID to retrieve pricing information. On
+								Humble Bundle and GamersGate, the game's title is also sent to Steam's store search
+								to find its Steam game ID. No personal information is collected or transmitted to
+								external servers. All processing and analysis happens locally in your browser.
 							</p>
 						</details>
 						<details class="faq-item">
@@ -284,7 +308,8 @@
 					</a>
 				</div>
 				<p class="footer-disclaimer">
-					Not affiliated with Steam or GG.deals. Steam is a trademark of Valve Corporation.
+					Not affiliated with Steam, GG.deals or any supported store. Steam is a trademark of Valve
+					Corporation.
 				</p>
 			</div>
 		</footer>

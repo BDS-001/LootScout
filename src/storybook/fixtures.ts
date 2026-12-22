@@ -1,5 +1,5 @@
 import { SteamAppDetails } from '../lib/api/SteamStoreApi';
-import { FANATICAL_SITE } from '../lib/constants/supportedSites';
+import { FANATICAL_SITE, STEAM_SITE } from '../lib/constants/supportedSites';
 import { STEAM_PERMISSION_INSTRUCTIONS } from '../lib/constants/messages';
 import { getSettings, updateSettings } from '../lib/services/SettingsService';
 import { ApiError, ProcessedGameData } from '../lib/shared/types';
@@ -98,10 +98,11 @@ export const GAMES = {
 	}),
 } satisfies Record<string, ProcessedGameData>;
 
-export const STEAM_GAME: ActiveGame = { appId: APP_ID, appName: TITLE };
+export const STEAM_GAME: ActiveGame = { site: STEAM_SITE, appId: APP_ID, appName: TITLE };
 
 export const FANATICAL_GAME: ActiveGame = {
 	...STEAM_GAME,
+	site: FANATICAL_SITE,
 	store: { name: FANATICAL_SITE.name, listPrices: { CAD: 5349 }, salePrices: { CAD: 749 } },
 };
 

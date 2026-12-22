@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { executeScript } = vi.hoisted(() => ({ executeScript: vi.fn() }));
 vi.mock('webextension-polyfill', () => ({ default: { scripting: { executeScript } } }));
 
+import { FANATICAL_SITE } from '../../constants/supportedSites';
 import { GameDetectionError } from '../GameDetectionError';
 import { detectFanaticalGame, parseFanaticalSlug } from './fanatical';
 
@@ -47,6 +48,7 @@ describe('detectFanaticalGame', () => {
 	it('returns the steam game with its prices', async () => {
 		respondWith(PRODUCT);
 		await expect(detect()).resolves.toEqual({
+			site: FANATICAL_SITE,
 			appId: '4078430',
 			appName: 'Star Wars Galactic Racer',
 			store: { name: 'Fanatical', listPrices: PRODUCT.price, salePrices: PRODUCT.currentPrice },

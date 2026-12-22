@@ -5,6 +5,7 @@ const { findSteamAppId } = vi.hoisted(() => ({ findSteamAppId: vi.fn() }));
 vi.mock('../api/SteamSearchApi', () => ({ findSteamAppId }));
 vi.mock('../services/SettingsService', () => ({ getRegion: () => Promise.resolve('ca') }));
 
+import { GAMERSGATE_SITE } from '../constants/supportedSites';
 import { GameDetectionError } from './GameDetectionError';
 import { matchSteamApp } from './matchSteamApp';
 
@@ -21,7 +22,8 @@ describe('matchSteamApp', () => {
 	it('returns the active game for the matching Steam app', async () => {
 		findSteamAppId.mockResolvedValue('2140020');
 
-		await expect(matchSteamApp(PRODUCT)).resolves.toEqual({
+		await expect(matchSteamApp(GAMERSGATE_SITE, PRODUCT)).resolves.toEqual({
+			site: GAMERSGATE_SITE,
 			appId: '2140020',
 			appName: PRODUCT.title,
 			store: PRODUCT.store,
@@ -32,6 +34,8 @@ describe('matchSteamApp', () => {
 	it('throws when no Steam app matches', async () => {
 		findSteamAppId.mockResolvedValue(null);
 
-		await expect(matchSteamApp(PRODUCT)).rejects.toThrow(GameDetectionError.steamAppNotFound());
+		await expect(matchSteamApp(GAMERSGATE_SITE, PRODUCT)).rejects.toThrow(
+			GameDetectionError.steamAppNotFound()
+		);
 	});
 });

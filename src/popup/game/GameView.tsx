@@ -4,13 +4,15 @@ import { getErrorDetails, getUserFriendlyError } from '../../lib/utils/errorMess
 import { GameDealsData } from '../../lib/transformers/DealSummary';
 import { GameState, useGameData } from '../hooks/useGameData';
 import { ActiveGame } from '../../lib/sites/types';
+import { STEAM_SITE } from '../../lib/constants/supportedSites';
 import GameDeals from './GameDeals';
-import { Attribution, GameCard, GameTitle, ResourcesCard } from './GameSections';
+import { Attribution, GameCard, GameTitle, ResourcesCard, SteamPageButton } from './GameSections';
 
 interface GameErrorProps {
 	appId: string;
 	appName: string | null;
 	error?: ApiError;
+	showSteamPage: boolean;
 	onRetry: () => void;
 }
 
@@ -18,6 +20,7 @@ interface GameContentProps {
 	game: ProcessedGameData;
 	deals: GameDealsData | null;
 	includePlaytime: boolean;
+	showSteamPage: boolean;
 	onRetry: () => void;
 }
 
@@ -26,7 +29,7 @@ const SPECIAL_STATUS_LABELS: Record<string, string> = {
 	steam_coming_soon: 'Coming Soon',
 };
 
-function GameError({ appId, appName, error, onRetry }: Readonly<GameErrorProps>) {
+function GameError({ appId, appName, error, showSteamPage, onRetry }: Readonly<GameErrorProps>) {
 	const details = getErrorDetails(error);
 
 	return (
@@ -39,30 +42,45 @@ function GameError({ appId, appName, error, onRetry }: Readonly<GameErrorProps>)
 					Try Again
 				</button>
 			</GameCard>
+			{showSteamPage && <SteamPageButton appId={appId} />}
 			{appName && <ResourcesCard title={appName} appId={appId} />}
 		</>
 	);
 }
 
-function GameContent({ game, deals, includePlaytime, onRetry }: Readonly<GameContentProps>) {
+function GameContent({
+	game,
+	deals,
+	includePlaytime,
+	showSteamPage,
+	onRetry,
+}: Readonly<GameContentProps>) {
 	const { status } = game.lootScout.steam;
 	const specialLabel = SPECIAL_STATUS_LABELS[status.className];
 
 	let body;
 	if (deals) {
-		body = <GameDeals game={game} deals={deals} />;
+		body = <GameDeals game={game} deals={deals} showSteamPage={showSteamPage} />;
 	} else if (specialLabel) {
 		body = (
 			<>
 				<GameCard label={specialLabel}>
 					<p className="status-text">{status.text}</p>
 				</GameCard>
+				{showSteamPage && <SteamPageButton appId={game.appId} />}
 				<ResourcesCard title={game.title} appId={game.appId} />
 				<Attribution includesDeals={false} />
 			</>
 		);
 	} else {
-		body = <GameError appId={game.appId} appName={game.title} onRetry={onRetry} />;
+		body = (
+			<GameError
+				appId={game.appId}
+				appName={game.title}
+				showSteamPage={showSteamPage}
+				onRetry={onRetry}
+			/>
+		);
 	}
 
 	return (
@@ -80,6 +98,8 @@ interface GameStateViewProps {
 }
 
 export function GameStateView({ activeGame, state, onRetry }: Readonly<GameStateViewProps>) {
+	const showSteamPage = activeGame.site !== STEAM_SITE;
+
 	switch (state.status) {
 		case 'loading':
 			return (
@@ -93,6 +113,7 @@ export function GameStateView({ activeGame, state, onRetry }: Readonly<GameState
 					appId={activeGame.appId}
 					appName={activeGame.appName}
 					error={state.error}
+					showSteamPage={showSteamPage}
 					onRetry={onRetry}
 				/>
 			);
@@ -102,6 +123,7 @@ export function GameStateView({ activeGame, state, onRetry }: Readonly<GameState
 					game={state.game}
 					deals={state.deals}
 					includePlaytime={state.includePlaytime}
+					showSteamPage={showSteamPage}
 					onRetry={onRetry}
 				/>
 			);

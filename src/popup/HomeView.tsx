@@ -1,9 +1,6 @@
 import { SUPPORTED_SITES } from '../lib/constants/supportedSites';
 import ExternalLink from '../lib/components/ExternalLink';
-
-function getDisplayDomain(url: string): string {
-	return new URL(url).hostname.replace(/^www\./, '');
-}
+import { getDisplayDomain } from '../lib/utils/displayDomain';
 
 export default function HomeView() {
 	return (

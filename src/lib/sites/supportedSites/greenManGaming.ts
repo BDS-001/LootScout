@@ -84,6 +84,7 @@ export function parseGmgPageScript(script: string): ActiveGame {
 	if (!edition.SteamAppId || !edition.Drm.includes('steam')) throw GameDetectionError.notOnSteam();
 
 	return {
+		site: GREEN_MAN_GAMING_SITE,
 		appId: edition.SteamAppId,
 		appName: edition.GameName,
 		store: {

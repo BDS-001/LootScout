@@ -3,12 +3,13 @@
   <h1>LootScout</h1>
 </div>
 
-A browser extension that enhances your Steam browsing experience by providing real-time game deal information and pricing comparisons directly on Steam store pages. Data is sourced from Steam's official API and GG.deals to ensure accurate, up-to-date pricing across multiple platforms.
+A browser extension that finds the best deals on Steam games. Open it on a game page at Steam or a supported official key store to compare that store's price with the current best deal and the historical low, each rated with a 9-tier rarity system. On Steam, the deal panel also appears directly on the store page. Pricing data comes from GG.deals and Steam's official APIs.
 
 ## Table of Contents
 
 - [Download](#download)
 - [Features](#features)
+- [Supported Stores](#supported-stores)
 - [Screenshots](#screenshots)
 - [How It Works](#how-it-works)
 - [Deal Rarity System](#deal-rarity-system)
@@ -39,12 +40,26 @@ A browser extension that enhances your Steam browsing experience by providing re
 
 ## Features
 
-- **Real-time Deal Comparison**: Compare current Steam prices with the best deals available across multiple platforms
+- **Multi-store Support**: Works on Steam and official key stores that sell Steam keys
+- **Real-time Deal Comparison**: Compare the price on the store you're viewing with the best deals available across official stores
 - **Historical Price Tracking**: View historical low prices to make informed purchase decisions
 - **Rarity-based Deal Rating**: Game deals are rated using a gaming-inspired rarity system (Common to Iridescent)
-- **Steam Deal Analysis**: See how Steam's current discount compares to the best available deals
-- **Clean UI Integration**: Seamlessly integrates with Steam's existing interface
+- **Store Deal Analysis**: See how the current store's discount compares to the best available deals
+- **Steam Page Integration**: The deal panel appears in Steam's sidebar and can be turned off in settings
+- **Quick Links**: Jump to the game's Steam page from other stores, or to every deal on GG.deals
 - **Smart Caching**: 30-minute cache system for optimal performance
+
+## Supported Stores
+
+| Store            | How the game is found                                     |
+| ---------------- | --------------------------------------------------------- |
+| Steam            | Steam app ID from the page URL                            |
+| Fanatical        | Steam app ID from Fanatical's product data                |
+| Green Man Gaming | Steam app ID from the page's game data                    |
+| Humble Bundle    | Game title from the page, matched in Steam's store search |
+| GamersGate       | Game title from the page, matched in Steam's store search |
+
+Only games sold as Steam keys can be compared.
 
 ## Screenshots
 
@@ -70,13 +85,18 @@ A browser extension that enhances your Steam browsing experience by providing re
 
 ## How It Works
 
-LootScout automatically activates when you visit a Steam game page (`store.steampowered.com/app/*`). It:
+LootScout shows deals in two places:
 
-1. Extracts the Steam App ID from the current page
-2. Checks for cached data first (30-minute cache)
-3. Fetches pricing data from GG.deals API (direct or via proxy) and Steam Store API
-4. Performs price comparisons and calculations
-5. Displays deal information in Steam's right sidebar with visual console logs showing data source
+- **Steam game pages** (`store.steampowered.com/app/*`): a deal panel appears in the page's right sidebar
+- **The popup**: open LootScout from the toolbar on a game page at any [supported store](#supported-stores)
+
+For each game, LootScout:
+
+1. Finds the game's Steam app ID (see [Supported Stores](#supported-stores))
+2. Reads the store's own price from the page when you're not on Steam
+3. Checks for cached data first (30-minute cache)
+4. Fetches pricing data from GG.deals API (direct or via proxy) and Steam Store API
+5. Compares the store's price with the current best deal and historical low, and rates each one
 
 ## Deal Rarity System
 

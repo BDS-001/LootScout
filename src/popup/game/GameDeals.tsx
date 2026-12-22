@@ -4,7 +4,7 @@ import { calculateCostPerHour } from '../../lib/transformers/PriceCalculator';
 import { getSafeGgDealsUrl } from '../../lib/validators/ggDealsUrl';
 import ExternalLink from '../../lib/components/ExternalLink';
 import DealCard from './DealCard';
-import { Attribution, ResourcesCard } from './GameSections';
+import { Attribution, ResourcesCard, SteamPageButton } from './GameSections';
 import { GameDealsData } from '../../lib/transformers/DealSummary';
 
 interface ComparisonProps {
@@ -18,6 +18,7 @@ interface ComparisonProps {
 interface GameDealsProps {
 	game: ProcessedGameData;
 	deals: GameDealsData;
+	showSteamPage: boolean;
 }
 
 function SavingsNote({
@@ -47,7 +48,7 @@ function StoreComparison(props: Readonly<ComparisonProps>) {
 	);
 }
 
-export default function GameDeals({ game, deals }: Readonly<GameDealsProps>) {
+export default function GameDeals({ game, deals, showSteamPage }: Readonly<GameDealsProps>) {
 	const { store, deal, currentBest, historicalBest, rarities } = deals;
 	const { reviewSummary, averagePlaytime = 0 } = game.steam;
 	const dealsUrl = getSafeGgDealsUrl(deal.url);
@@ -104,9 +105,10 @@ export default function GameDeals({ game, deals }: Readonly<GameDealsProps>) {
 
 			{dealsUrl && (
 				<ExternalLink href={dealsUrl} className="primary-button">
-					View Deals
+					View All Deals on GG.deals
 				</ExternalLink>
 			)}
+			{showSteamPage && <SteamPageButton appId={game.appId} />}
 
 			<ResourcesCard title={game.title} appId={game.appId} />
 			<Attribution includesDeals />

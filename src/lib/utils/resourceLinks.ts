@@ -1,3 +1,9 @@
+import { STEAM_SITE } from '../constants/supportedSites';
+
+export function getSteamAppUrl(appId: string): string {
+	return new URL(`app/${appId}/`, STEAM_SITE.url).toString();
+}
+
 export interface ResourceLink {
 	url: string;
 	text: string;

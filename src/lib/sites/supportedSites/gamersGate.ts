@@ -84,5 +84,5 @@ export async function detectGamersGateGame(tab: Tabs.Tab): Promise<ActiveGame | 
 		func: readProductInPage,
 	});
 
-	return matchSteamApp(parseGamersGateProduct(mainFrame?.result));
+	return matchSteamApp(GAMERSGATE_SITE, parseGamersGateProduct(mainFrame?.result));
 }
