@@ -13,6 +13,12 @@ export class GameDetectionError extends Error {
 		);
 	}
 
+	static steamAppNotFound(): GameDetectionError {
+		return new GameDetectionError(
+			"This game couldn't be matched to a Steam app, so there are no deals to compare."
+		);
+	}
+
 	static unsupportedSteamType(): GameDetectionError {
 		return new GameDetectionError("Steam bundles and packages aren't supported yet.");
 	}
