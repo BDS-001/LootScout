@@ -182,9 +182,8 @@
 	display: block;
 	width: 100%;
 	padding: 6px 10px;
-	border: 1px solid var(--fantasy-amber);
-	border-radius: var(--border-radius);
-	background: var(--fantasy-amber);
+	border: 1px solid var(--fantasy-amber-soft);
+	background: var(--fantasy-amber-soft);
 	color: var(--bg-primary);
 	font-family: inherit;
 	font-size: 0.75rem;
@@ -196,7 +195,7 @@
 }
 
 .primary-button:hover:not(:disabled) {
-	background: var(--fantasy-amber-bright);
+	background: color-mix(in srgb, var(--fantasy-amber-soft) 85%, white);
 }
 
 .primary-button:disabled {

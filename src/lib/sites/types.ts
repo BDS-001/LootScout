@@ -4,6 +4,11 @@ export interface StoreListing {
 	salePrices: Record<string, number>;
 }
 
+export interface SiteProduct {
+	title: string;
+	store?: StoreListing;
+}
+
 export interface ActiveGame {
 	appId: string;
 	appName: string | null;

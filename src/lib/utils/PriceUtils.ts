@@ -17,3 +17,7 @@ export function calculateSavings(steamPrice: number, retailPrice: number): numbe
 export function formatPrice(priceInCents: number, currency: string): string {
 	return `${(priceInCents / 100).toFixed(2)} ${currency}`;
 }
+
+export function toCents(price: number): number {
+	return Math.round(price * 100);
+}

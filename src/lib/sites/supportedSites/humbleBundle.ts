@@ -1,10 +1,9 @@
 import browser, { type Tabs } from 'webextension-polyfill';
 import { HUMBLE_BUNDLE_SITE } from '../../constants/supportedSites';
-import { findSteamAppId } from '../../api/SteamSearchApi';
-import { getRegion } from '../../services/SettingsService';
 import { GameDetectionError } from '../GameDetectionError';
+import { matchSteamApp } from '../matchSteamApp';
 import { isObject } from '../../utils/typeGuards';
-import { ActiveGame, StoreListing } from '../types';
+import { ActiveGame, SiteProduct, StoreListing } from '../types';
 
 export const HUMBLE_BUNDLE_HOST = new URL(HUMBLE_BUNDLE_SITE.url).hostname;
 const STORE_PAGE_PATH_PATTERN = /^\/store\/[\w-]+\/?$/;
@@ -29,11 +28,6 @@ interface HumblePrice {
 interface HumbleDisplayPrice {
 	currentPrice: HumblePrice;
 	basePrice: HumblePrice;
-}
-
-export interface HumbleProduct {
-	title: string;
-	store?: StoreListing;
 }
 
 function isStorePage(value: unknown): value is HumbleStorePage {
@@ -121,7 +115,7 @@ export function isHumbleStorePage(url: string | undefined): boolean {
 	return hostname === HUMBLE_BUNDLE_HOST && STORE_PAGE_PATH_PATTERN.test(pathname);
 }
 
-export function parseHumblePage(html: string): HumbleProduct | null {
+export function parseHumblePage(html: string): SiteProduct | null {
 	const flight = readFlightData(html);
 	const start = flight.indexOf(STORE_PAGE_MARKER);
 	if (start === -1) return null;
@@ -157,10 +151,5 @@ export async function detectHumbleBundleGame(tab: Tabs.Tab): Promise<ActiveGame 
 	}
 
 	const product = parseHumblePage(mainFrame.result);
-	if (!product) return null;
-
-	const appId = await findSteamAppId(product.title, await getRegion());
-	if (!appId) throw GameDetectionError.steamAppNotFound();
-
-	return { appId, appName: product.title, store: product.store };
+	return product ? matchSteamApp(product) : null;
 }

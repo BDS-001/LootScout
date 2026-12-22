@@ -2,6 +2,7 @@ import browser, { type Tabs } from 'webextension-polyfill';
 import { GREEN_MAN_GAMING_SITE } from '../../constants/supportedSites';
 import { GameDetectionError } from '../GameDetectionError';
 import { isObject } from '../../utils/typeGuards';
+import { toCents } from '../../utils/PriceUtils';
 import { ActiveGame } from '../types';
 
 export const GREEN_MAN_GAMING_HOST = new URL(GREEN_MAN_GAMING_SITE.url).hostname;
@@ -58,8 +59,6 @@ function parseJson(text: string): unknown {
 		return null;
 	}
 }
-
-const toCents = (price: number) => Math.round(price * 100);
 
 export function isGmgGamePage(url: string | undefined): boolean {
 	if (!url || !URL.canParse(url)) return false;

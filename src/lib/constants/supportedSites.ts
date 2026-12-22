@@ -28,11 +28,18 @@ export const HUMBLE_BUNDLE_SITE: SupportedSite = {
 	color: '#ff6b5b',
 };
 
+export const GAMERSGATE_SITE: SupportedSite = {
+	name: 'GamersGate',
+	url: 'https://www.gamersgate.com/',
+	color: '#4f99ff',
+};
+
 export const SUPPORTED_SITES: readonly SupportedSite[] = [
 	STEAM_SITE,
 	FANATICAL_SITE,
 	GREEN_MAN_GAMING_SITE,
 	HUMBLE_BUNDLE_SITE,
+	GAMERSGATE_SITE,
 ];
 
 export const IN_PAGE_SITE_KEYS = ['steam'] as const;
