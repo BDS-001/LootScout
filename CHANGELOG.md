@@ -14,7 +14,7 @@
 - Badge on the toolbar icon when LootScout is missing permission to access Steam
 - Supported Stores section and a "Which stores does LootScout work on?" answer on the About page
 - Custom title font for the LootScout name
-- Keyboard focus outlines, screen reader labels for the modifier settings, and accessible rarity tooltips on Steam pages
+- Keyboard focus outlines, larger click targets on small controls, text that scales with your browser's font size, screen reader labels and save announcements in settings, and accessible rarity tooltips on Steam pages
 - Respects the reduced motion setting for glow, shimmer and loading animations
 
 ### Updated

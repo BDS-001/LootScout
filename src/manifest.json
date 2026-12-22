@@ -50,12 +50,18 @@
 	},
 	"{{firefox}}.browser_specific_settings": {
 		"gecko": {
-			"id": "lootscout@bds-001.local"
+			"id": "lootscout@bds-001.local",
+			"data_collection_permissions": {
+				"required": ["browsingActivity", "websiteContent", "locationInfo"]
+			}
 		}
 	},
 	"{{dev}}.browser_specific_settings": {
 		"gecko": {
-			"id": "lootscout@bds-001.local"
+			"id": "lootscout@bds-001.local",
+			"data_collection_permissions": {
+				"required": ["browsingActivity", "websiteContent", "locationInfo"]
+			}
 		}
 	}
 }

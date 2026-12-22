@@ -64,6 +64,28 @@ The two Steam origins are also listed in [src/lib/constants/steamOrigins.ts](src
 - **Used in:** [src/lib/api/GgDealsApi.ts](src/lib/api/GgDealsApi.ts)
 - **Justification:** Fetches price comparisons from GG.deals using the user's own API key, so the extension can show whether a better deal exists outside Steam.
 
+## Data collection (Firefox)
+
+Declared in `browser_specific_settings.gecko.data_collection_permissions` in [src/manifest.json](src/manifest.json). All three types are `required`, because LootScout can't look up prices without them. Firefox shows them in the install dialog. Nothing is collected for analytics, and no personal information is sent.
+
+### `browsingActivity`
+
+- **What's sent:** the Steam app ID of the game page the user is viewing, on Steam or a supported store.
+- **Sent to:** the Steam store and Web APIs, and GG.deals (directly with the user's own API key, otherwise through the LootScout proxy).
+- **Why:** to fetch the game's Steam price, reviews, and current and historical-low deals.
+
+### `websiteContent`
+
+- **What's sent:** the game's title, read from the product page on Humble Bundle and GamersGate.
+- **Sent to:** the Steam store search API.
+- **Why:** these stores don't show the Steam app ID, so LootScout finds it by matching the title. Only sent when the user opens the popup on those stores.
+
+### `locationInfo`
+
+- **What's sent:** the user's store region as a country code (for example, `ca`), from Steam's `steamCountry` cookie, the user's chosen country, or the browser language.
+- **Sent to:** the Steam store APIs and GG.deals (directly or through the LootScout proxy).
+- **Why:** so prices and deals are shown in the user's currency.
+
 ## Not requested
 
 - **`tabs`:** not needed. The popup reads the current tab's address through `activeTab`, and opening the extension's own pages with `tabs.create` needs no permission.
