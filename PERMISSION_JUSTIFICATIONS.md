@@ -6,9 +6,9 @@ Why LootScout needs each permission in [src/manifest.json](src/manifest.json). T
 
 ### `storage`
 
-- **Reason:** Saves the user's settings (region, optional GG.deals API key, rarity modifiers) and caches API responses for 30 minutes so repeat visits to a game page don't refetch. Also stores the storage schema version used by [src/lib/migrations/](src/lib/migrations/).
-- **Used in:** [src/lib/services/StorageService.ts](src/lib/services/StorageService.ts), [src/lib/services/SettingsService.ts](src/lib/services/SettingsService.ts), [src/lib/services/CacheService.ts](src/lib/services/CacheService.ts)
-- **Justification:** Stores the user's LootScout settings and a short-lived cache of game price and review data locally in the browser. Nothing is synced or sent elsewhere.
+- **Reason:** Saves the user's settings (region, optional GG.deals API key, rarity modifiers, and whether the deal panel shows on store pages). Caches game price and review data for 30 minutes so repeat visits don't refetch, and caches the Steam app ID matched to a game title for a day. Also stores the storage schema version used by [src/lib/migrations/](src/lib/migrations/).
+- **Used in:** [src/lib/services/StorageService.ts](src/lib/services/StorageService.ts), [src/lib/services/SettingsService.ts](src/lib/services/SettingsService.ts), [src/lib/services/CacheService.ts](src/lib/services/CacheService.ts), [src/lib/sites/matchSteamApp.ts](src/lib/sites/matchSteamApp.ts)
+- **Justification:** Stores the user's LootScout settings and a short-lived cache of game price, review and Steam app ID data locally in the browser. Nothing is synced or sent elsewhere.
 
 ### `cookies`
 
@@ -24,25 +24,33 @@ Why LootScout needs each permission in [src/manifest.json](src/manifest.json). T
 
 ### `activeTab`
 
-- **Reason:** When the user opens the popup on a supported store other than Steam (currently Fanatical), grants temporary access to that one tab, so the popup can read its URL and look up the product. Access ends when the tab navigates or closes.
-- **Used in:** [src/popup/hooks/useActiveGame.ts](src/popup/hooks/useActiveGame.ts), [src/popup/sites/fanatical.ts](src/popup/sites/fanatical.ts)
+- **Reason:** When the user opens the popup, grants temporary access to the current tab only, so the popup can read its address and, on a supported store (Fanatical, Green Man Gaming, Humble Bundle, GamersGate), read the product shown. Access ends when the tab navigates or closes. This replaces permanent access to those stores' sites.
+- **Used in:** [src/popup/hooks/useActiveGame.ts](src/popup/hooks/useActiveGame.ts), [src/lib/sites/detectGame.ts](src/lib/sites/detectGame.ts), [src/lib/sites/supportedSites/](src/lib/sites/supportedSites/)
 - **Justification:** Only when the user clicks the LootScout toolbar button, reads the current store page's address and product details so LootScout can show deals for the game being viewed. No access to other tabs or sites.
 
 ### `scripting`
 
-- **Reason:** Runs a small function in the active Fanatical tab that requests the product's details from Fanatical's own site (the same request the page makes) and returns the Steam app ID and prices to the popup. Only runs on the tab granted by `activeTab`.
-- **Used in:** [src/popup/sites/fanatical.ts](src/popup/sites/fanatical.ts)
+- **Reason:** Runs a small function in the tab granted by `activeTab` to read the product shown on a supported store, and returns it to the popup:
+  - **Fanatical:** requests the product's details from Fanatical's own site (the same request the page makes) for the Steam app ID and prices.
+  - **Green Man Gaming:** reads the game data already on the page for the Steam app ID and prices.
+  - **Humble Bundle:** requests the current page again from Humble Bundle's own site and reads the product's title, platform and prices.
+  - **GamersGate:** reads the product's title, price and activation type from the page.
+- **Used in:** [src/lib/sites/supportedSites/fanatical.ts](src/lib/sites/supportedSites/fanatical.ts), [greenManGaming.ts](src/lib/sites/supportedSites/greenManGaming.ts), [humbleBundle.ts](src/lib/sites/supportedSites/humbleBundle.ts), [gamersGate.ts](src/lib/sites/supportedSites/gamersGate.ts)
 - **Justification:** After the user opens the LootScout popup on a supported store page, reads that page's product details to find the matching Steam game and its price, so LootScout can compare it with other deals. Nothing is changed on the page.
 
 ## Host permissions
 
-The two Steam origins are also listed in [src/lib/constants/steamOrigins.ts](src/lib/constants/steamOrigins.ts). Browsers that let users withhold host access (Firefox, and Chrome's site access settings) show a badge, and the popup asks for access with `permissions.request()`.
+The two Steam origins are also listed in [src/lib/constants/steamOrigins.ts](src/lib/constants/steamOrigins.ts). Browsers that let users withhold host access (Firefox, and Chrome's site access settings) show a badge on the toolbar icon, and the popup asks for access with `permissions.request()`.
 
 ### `https://store.steampowered.com/*`
 
-- **Reason:** Runs the content script that adds the LootScout panel to Steam game pages (`/app/*` only), and calls the Steam store `appdetails` API for the game's price and release date in the user's region. Also lets the extension read the `steamCountry` cookie for this site.
-- **Used in:** the manifest `content_scripts` entry, [src/lib/api/SteamStoreApi.ts](src/lib/api/SteamStoreApi.ts)
-- **Justification:** Shows deal and rarity information on Steam game pages, and fetches the game's current Steam price from Steam's store API to compare it against other stores.
+- **Reason:**
+  - Runs the content script that adds the LootScout panel to Steam game pages (`/app/*` only), unless the user turns it off in settings.
+  - Calls the Steam store `appdetails` API for the game's price and release date in the user's region.
+  - On Humble Bundle and GamersGate, which don't show the Steam app ID, calls the Steam store search API with the game's title to find it.
+  - Lets the extension read the `steamCountry` cookie for this site.
+- **Used in:** the manifest `content_scripts` entry, [src/lib/api/SteamStoreApi.ts](src/lib/api/SteamStoreApi.ts), [src/lib/api/SteamSearchApi.ts](src/lib/api/SteamSearchApi.ts)
+- **Justification:** Shows deal and rarity information on Steam game pages, fetches the game's current Steam price from Steam's store API, and looks up a game's Steam app ID by its title when a store page doesn't include it.
 
 ### `https://api.steampowered.com/*`
 
@@ -58,5 +66,5 @@ The two Steam origins are also listed in [src/lib/constants/steamOrigins.ts](src
 
 ## Not requested
 
-- **`activeTab` / `tabs`:** not needed. The extension never reads tab contents or URLs, and opening its own pages with `tabs.create` needs no permission.
-- **`scripting`:** not needed. The content script is declared in the manifest.
+- **`tabs`:** not needed. The popup reads the current tab's address through `activeTab`, and opening the extension's own pages with `tabs.create` needs no permission.
+- **Host access to Fanatical, Green Man Gaming, Humble Bundle and GamersGate:** not needed. These stores are only read when the user opens the popup on them, through `activeTab` and `scripting`.

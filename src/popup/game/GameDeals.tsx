@@ -105,7 +105,7 @@ export default function GameDeals({ game, deals, showSteamPage }: Readonly<GameD
 
 			{dealsUrl && (
 				<ExternalLink href={dealsUrl} className="primary-button">
-					View All Deals on GG.deals
+					View All Deals
 				</ExternalLink>
 			)}
 			{showSteamPage && <SteamPageButton appId={game.appId} />}

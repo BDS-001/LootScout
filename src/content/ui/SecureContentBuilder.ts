@@ -123,7 +123,7 @@ function createViewDealsButton(url: string): HTMLElement | null {
 
 	return addChild(
 		dom.div('view_deals'),
-		createExternalLink(safeUrl, 'btnv6_blue_hoverfade btn_medium', 'View Deals')
+		createExternalLink(safeUrl, 'btnv6_blue_hoverfade btn_medium', 'View All Deals')
 	);
 }
 
