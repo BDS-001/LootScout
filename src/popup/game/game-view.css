@@ -111,6 +111,26 @@
 	color: var(--color-negative);
 }
 
+.detection-error {
+	margin: auto;
+	max-width: 280px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	text-align: center;
+}
+
+.detection-error-title {
+	font-size: 0.9375rem;
+	font-weight: 600;
+	color: var(--color-negative);
+}
+
+.detection-error-message {
+	font-size: 0.8125rem;
+	color: var(--text-secondary);
+}
+
 .status-action {
 	margin-top: 8px;
 }

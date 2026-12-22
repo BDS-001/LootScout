@@ -1,10 +1,11 @@
 import browser from 'webextension-polyfill';
 import { debug } from '../utils/debug';
+import { isObject } from '../utils/typeGuards';
 
 export type TypeGuard<T> = (value: unknown) => value is T;
 
 export const isRecord = (value: unknown): value is Record<string, unknown> =>
-	typeof value === 'object' && value !== null && !Array.isArray(value);
+	isObject(value) && !Array.isArray(value);
 
 export const isString = (value: unknown): value is string => typeof value === 'string';
 

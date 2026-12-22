@@ -1,3 +1,5 @@
+import { isObject } from '../utils/typeGuards';
+
 // API Error Structure
 export interface ApiError {
 	name: string;
@@ -89,13 +91,11 @@ export type GameDataResponse = ApiResponse<ProcessedGameData>;
 
 export function isGameDataResponse(value: unknown): value is GameDataResponse {
 	return (
-		typeof value === 'object' &&
-		value !== null &&
+		isObject(value) &&
 		'success' in value &&
 		typeof value.success === 'boolean' &&
 		'data' in value &&
-		typeof value.data === 'object' &&
-		value.data !== null
+		isObject(value.data)
 	);
 }
 

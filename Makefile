@@ -1,4 +1,4 @@
-.PHONY: install dev build format test chrome firefox release source
+.PHONY: install dev build format test storybook chrome firefox release source
 
 install:
 	npm install
@@ -14,6 +14,9 @@ format:
 
 test:
 	npm test
+
+storybook:
+	npm run storybook
 
 build-%:
 	npm run build:$*

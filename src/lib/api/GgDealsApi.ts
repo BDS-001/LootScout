@@ -1,6 +1,7 @@
 import { RegionCode, ApiResponse } from '../shared/types';
 import { handleApiError } from '../utils/ErrorHandler';
 import { debug } from '../utils/debug';
+import { isObject } from '../utils/typeGuards';
 
 // GG.deals specific types
 export interface GgDealsGameData {
@@ -46,8 +47,7 @@ type RawGgDealsPayload = RawGgDealsSuccessPayload | RawGgDealsErrorPayload;
 
 function isRawGgDealsGameData(value: unknown): value is RawGgDealsGameData {
 	if (
-		typeof value !== 'object' ||
-		value === null ||
+		!isObject(value) ||
 		!('title' in value) ||
 		typeof value.title !== 'string' ||
 		!('url' in value) ||
@@ -59,8 +59,7 @@ function isRawGgDealsGameData(value: unknown): value is RawGgDealsGameData {
 
 	const { prices } = value;
 	return (
-		typeof prices === 'object' &&
-		prices !== null &&
+		isObject(prices) &&
 		'currentRetail' in prices &&
 		typeof prices.currentRetail === 'string' &&
 		'historicalRetail' in prices &&
@@ -71,7 +70,7 @@ function isRawGgDealsGameData(value: unknown): value is RawGgDealsGameData {
 }
 
 function isRawGgDealsPayload(value: unknown): value is RawGgDealsPayload {
-	if (typeof value !== 'object' || value === null || !('success' in value)) {
+	if (!isObject(value) || !('success' in value)) {
 		return false;
 	}
 	if (typeof value.success !== 'boolean') {
@@ -86,8 +85,7 @@ function isRawGgDealsPayload(value: unknown): value is RawGgDealsPayload {
 
 	const { data } = value;
 	return (
-		typeof data === 'object' &&
-		data !== null &&
+		isObject(data) &&
 		Object.values(data).every((entry) => entry === null || isRawGgDealsGameData(entry))
 	);
 }

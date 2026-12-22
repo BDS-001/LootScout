@@ -1,6 +1,7 @@
 import type { Tabs } from 'webextension-polyfill';
 import { detectSteamGame, STEAM_STORE_HOST } from './supportedSites/steam';
 import { detectFanaticalGame, FANATICAL_HOST } from './supportedSites/fanatical';
+import { detectGreenManGamingGame, GREEN_MAN_GAMING_HOST } from './supportedSites/greenManGaming';
 import { ActiveGame } from './types';
 
 type GameDetector = (tab: Tabs.Tab) => ActiveGame | null | Promise<ActiveGame | null>;
@@ -8,6 +9,7 @@ type GameDetector = (tab: Tabs.Tab) => ActiveGame | null | Promise<ActiveGame | 
 const DETECTORS_BY_HOST = new Map<string, GameDetector>([
 	[STEAM_STORE_HOST, detectSteamGame],
 	[FANATICAL_HOST, detectFanaticalGame],
+	[GREEN_MAN_GAMING_HOST, detectGreenManGamingGame],
 ]);
 
 export async function detectGame(tab: Tabs.Tab): Promise<ActiveGame | null> {

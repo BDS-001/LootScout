@@ -1,5 +1,7 @@
 import browser, { type Tabs } from 'webextension-polyfill';
 import { FANATICAL_SITE } from '../../constants/supportedSites';
+import { GameDetectionError } from '../GameDetectionError';
+import { isObject } from '../../utils/typeGuards';
 import { ActiveGame } from '../types';
 
 export const FANATICAL_HOST = new URL(FANATICAL_SITE.url).hostname;
@@ -11,10 +13,6 @@ interface FanaticalProduct {
 	steam: { type: string; id: number };
 	price: Record<string, number>;
 	currentPrice: Record<string, number>;
-}
-
-function isObject(value: unknown): value is Record<string, unknown> {
-	return typeof value === 'object' && value !== null;
 }
 
 function isPriceMap(value: unknown): value is Record<string, number> {
@@ -65,8 +63,9 @@ export async function detectFanaticalGame(tab: Tabs.Tab): Promise<ActiveGame | n
 	if (!slug || tab.id === undefined) return null;
 
 	const product = await fetchProduct(tab.id, slug);
-	if (!isFanaticalProduct(product)) return null;
-	if (product.drm_string !== 'steam' || product.steam.type !== 'app') return null;
+	if (!isFanaticalProduct(product)) throw GameDetectionError.unreadable(FANATICAL_SITE.name);
+	if (product.drm_string !== 'steam') throw GameDetectionError.notOnSteam();
+	if (product.steam.type !== 'app') throw GameDetectionError.unsupportedSteamType();
 
 	return {
 		appId: String(product.steam.id),

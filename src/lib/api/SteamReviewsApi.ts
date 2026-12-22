@@ -5,6 +5,7 @@ import {
 	SteamReviewQuerySummary,
 } from '../transformers/SteamReviewProcessor';
 import { handleApiError } from '../utils/ErrorHandler';
+import { isObject } from '../utils/typeGuards';
 
 export type SteamReviewApiResponse = ApiResponse<SteamReviewsResponse>;
 
@@ -21,8 +22,7 @@ function buildSteamReviewUrl(appId: string): string {
 
 function isSteamReviewQuerySummary(value: unknown): value is SteamReviewQuerySummary {
 	return (
-		typeof value === 'object' &&
-		value !== null &&
+		isObject(value) &&
 		'num_reviews' in value &&
 		typeof value.num_reviews === 'number' &&
 		'review_score' in value &&
@@ -40,8 +40,7 @@ function isSteamReviewQuerySummary(value: unknown): value is SteamReviewQuerySum
 
 function isSteamReviewsResponse(value: unknown): value is SteamReviewsResponse {
 	return (
-		typeof value === 'object' &&
-		value !== null &&
+		isObject(value) &&
 		'query_summary' in value &&
 		isSteamReviewQuerySummary(value.query_summary) &&
 		'reviews' in value &&
@@ -63,7 +62,7 @@ export default async function fetchSteamReviewData(
 
 		const body: unknown = await result.json();
 
-		if (typeof body !== 'object' || body === null || !('response' in body)) {
+		if (!isObject(body) || !('response' in body)) {
 			throw new Error('Unexpected Steam Reviews API response shape');
 		}
 

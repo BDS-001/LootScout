@@ -1,5 +1,6 @@
 import { RegionCode, ApiResponse } from '../shared/types';
 import { handleApiError } from '../utils/ErrorHandler';
+import { isObject } from '../utils/typeGuards';
 
 // Steam Store API types
 export interface SteamPriceOverview {
@@ -36,8 +37,7 @@ export type SteamApiResponse = ApiResponse<Record<string, SteamAppData>>;
 
 function isSteamPriceOverview(value: unknown): value is SteamPriceOverview {
 	return (
-		typeof value === 'object' &&
-		value !== null &&
+		isObject(value) &&
 		'currency' in value &&
 		typeof value.currency === 'string' &&
 		'initial' in value &&
@@ -53,8 +53,7 @@ function isSteamReleaseDate(
 	value: unknown
 ): value is NonNullable<SteamAppData['data']>['release_date'] {
 	return (
-		typeof value === 'object' &&
-		value !== null &&
+		isObject(value) &&
 		'coming_soon' in value &&
 		typeof value.coming_soon === 'boolean' &&
 		'date' in value &&
@@ -64,8 +63,7 @@ function isSteamReleaseDate(
 
 function isSteamAppDataPayload(value: unknown): value is SteamAppData['data'] {
 	return (
-		typeof value === 'object' &&
-		value !== null &&
+		isObject(value) &&
 		'name' in value &&
 		typeof value.name === 'string' &&
 		'steam_appid' in value &&
@@ -82,7 +80,7 @@ function isSteamAppDataPayload(value: unknown): value is SteamAppData['data'] {
 }
 
 function isSteamAppData(value: unknown): value is SteamAppData {
-	if (typeof value !== 'object' || value === null || !('success' in value)) {
+	if (!isObject(value) || !('success' in value)) {
 		return false;
 	}
 	if (typeof value.success !== 'boolean') {
@@ -96,7 +94,7 @@ function isSteamAppData(value: unknown): value is SteamAppData {
 }
 
 function isSteamStoreApiData(value: unknown): value is Record<string, SteamAppData> {
-	return typeof value === 'object' && value !== null && Object.values(value).every(isSteamAppData);
+	return isObject(value) && Object.values(value).every(isSteamAppData);
 }
 
 function normalizeSteamPriceOverview(priceOverview: SteamPriceOverview): SteamPriceOverview {

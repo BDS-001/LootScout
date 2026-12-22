@@ -1,5 +1,6 @@
 import { removeOutliers, calculateMean } from '../utils/MathUtils';
 import { debug } from '../utils/debug';
+import { isObject } from '../utils/typeGuards';
 
 // Steam review processing types
 export interface SimplifiedSteamReview {
@@ -34,8 +35,7 @@ export interface ProcessedSteamReviews {
 
 export function isProcessedSteamReviews(value: unknown): value is ProcessedSteamReviews {
 	return (
-		typeof value === 'object' &&
-		value !== null &&
+		isObject(value) &&
 		'totalReviews' in value &&
 		typeof value.totalReviews === 'number' &&
 		'positivePercentage' in value &&

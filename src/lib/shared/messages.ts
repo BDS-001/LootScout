@@ -1,3 +1,5 @@
+import { isObject } from '../utils/typeGuards';
+
 // Messages exchanged over browser.runtime.sendMessage/onMessage.
 // The extension messaging API is untyped at its boundary (message: any), so every
 // message must be validated at runtime before being treated as one of these variants.
@@ -8,7 +10,7 @@ export type ExtensionMessage =
 	| { action: 'openSettings' };
 
 export function isExtensionMessage(value: unknown): value is ExtensionMessage {
-	if (typeof value !== 'object' || value === null || !('action' in value)) {
+	if (!isObject(value) || !('action' in value)) {
 		return false;
 	}
 
