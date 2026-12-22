@@ -1,4 +1,12 @@
 /* Cohesive Fantasy Theme - Based on App Icon */
+@font-face {
+	font-family: 'LootScout Title';
+	src: url('/fonts/lootscout-title.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
 :root {
 	color-scheme: dark;
 
@@ -37,6 +45,8 @@
 	--border-subtle: rgba(212, 175, 55, 0.15);
 	--border-accent: rgba(212, 175, 55, 0.3);
 	--border-muted: rgba(139, 148, 158, 0.15);
+
+	--font-title: 'LootScout Title', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 
 	--transition: all 0.2s ease;
 	--border-radius: 8px;

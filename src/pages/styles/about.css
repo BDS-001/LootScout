@@ -55,6 +55,7 @@ html {
 	display: flex;
 	align-items: center;
 	gap: 10px;
+	font-family: var(--font-title);
 	font-weight: 700;
 	color: var(--text-accent-bright);
 }
@@ -94,17 +95,15 @@ html {
 }
 
 .hero-logo {
-	width: 80px;
-	height: 80px;
-	margin-bottom: 20px;
-	border: 2px solid var(--text-accent);
-	border-radius: 50%;
-	background: var(--fantasy-slate);
+	width: 128px;
+	height: 128px;
+	margin-bottom: 16px;
 }
 
 .hero-title {
+	font-family: var(--font-title);
 	font-size: clamp(2.5rem, 7vw, 3.75rem);
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1.1;
 	color: var(--text-accent-bright);
 	margin-bottom: 12px;

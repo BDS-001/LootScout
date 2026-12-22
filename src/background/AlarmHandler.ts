@@ -40,12 +40,12 @@ export class AlarmManager {
 
 	setupEventListeners() {
 		browser.runtime.onStartup.addListener(() => {
-			this.performCacheCleanup();
+			void this.performCacheCleanup();
 		});
 
 		browser.alarms.onAlarm.addListener((alarm) => {
 			if (alarm.name === CACHE_CLEANUP_ALARM) {
-				this.performCacheCleanup();
+				void this.performCacheCleanup();
 			}
 		});
 	}

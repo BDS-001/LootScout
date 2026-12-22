@@ -5,13 +5,13 @@ import { normalizeResponse } from '../lib/transformers/ResponseFormatter';
 import {
 	ProcessedSteamReviews,
 	isProcessedSteamReviews,
+	processSteamReviews,
 } from '../lib/transformers/SteamReviewProcessor';
 import { CombinedGameDataResponse } from '../lib/api/CombinedGameData';
 import { GameDataResponse, isGameDataResponse } from '../lib/shared/types';
 import { getRegion } from '../lib/services/SettingsService';
 import { getApiKeyWithFallback } from '../lib/api/ApiKeyService';
 import { getCacheItemWithExpiry, setCacheItem } from '../lib/services/CacheService';
-import { processSteamReviews } from '../lib/transformers/SteamReviewProcessor';
 import { debug } from '../lib/utils/debug';
 import {
 	getGameStatus,
@@ -20,8 +20,6 @@ import {
 } from '../lib/services/GameStatusService';
 
 export class DataCoordinator {
-	private static readonly CACHE_DURATION = 30 * 60 * 1000;
-
 	private getReviewCacheKey(appId: string): string {
 		return `processed_reviews_${appId}`;
 	}
@@ -29,8 +27,7 @@ export class DataCoordinator {
 	private async getCachedProcessedReviews(appId: string): Promise<ProcessedSteamReviews | null> {
 		const cached = await getCacheItemWithExpiry(
 			this.getReviewCacheKey(appId),
-			isProcessedSteamReviews,
-			DataCoordinator.CACHE_DURATION
+			isProcessedSteamReviews
 		);
 
 		if (cached) {
@@ -50,11 +47,7 @@ export class DataCoordinator {
 	public async fetchGameData(appId: string): Promise<GameDataResponse> {
 		const region = await getRegion();
 		const cacheKey = `game_data_${appId}_${region}`;
-		const cachedData = await getCacheItemWithExpiry(
-			cacheKey,
-			isGameDataResponse,
-			DataCoordinator.CACHE_DURATION
-		);
+		const cachedData = await getCacheItemWithExpiry(cacheKey, isGameDataResponse);
 
 		if (cachedData) {
 			debug.log('Using cached data');
